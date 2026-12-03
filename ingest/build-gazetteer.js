@@ -96,20 +96,33 @@ export function buildGazetteerFromRecords(records, meta = {}) {
       };
     } else {
       const entry = pincodes[pin];
-      if (!entry.districts.includes(district)) entry.districts.push(district);
+      if (entry.state === "NA" && state !== "NA") {
+        entry.state = state;
+      }
+      if (district !== "NA") {
+        const naIdx = entry.districts.indexOf("NA");
+        if (naIdx !== -1) entry.districts.splice(naIdx, 1);
+        if (!entry.districts.includes(district)) entry.districts.push(district);
+      } else if (entry.districts.length === 0) {
+        entry.districts.push("NA");
+      }
       const dup = entry.offices.some(
         (o) => o.name === name && o.type === type && o.delivery === delivery
       );
       if (!dup) entry.offices.push({ name, type, delivery });
     }
 
-    const normState = normalizePlace(state);
-    if (!statePins.has(normState)) statePins.set(normState, new Set());
-    statePins.get(normState).add(pin);
+    if (state !== "NA") {
+      const normState = normalizePlace(state);
+      if (!statePins.has(normState)) statePins.set(normState, new Set());
+      statePins.get(normState).add(pin);
+    }
 
-    const normDistrict = normalizePlace(district);
-    if (!districtPins.has(normDistrict)) districtPins.set(normDistrict, new Set());
-    districtPins.get(normDistrict).add(pin);
+    if (district !== "NA") {
+      const normDistrict = normalizePlace(district);
+      if (!districtPins.has(normDistrict)) districtPins.set(normDistrict, new Set());
+      districtPins.get(normDistrict).add(pin);
+    }
   }
 
   const states = {};
