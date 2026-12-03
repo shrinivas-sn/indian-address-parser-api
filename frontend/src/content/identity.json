@@ -58,7 +58,7 @@
   "project": {
     "slug": "indian-address-parser",
     "name": "Indian Address Parser API",
-    "repo": "",
+    "repo": "https://github.com/shrinivas-sn/indian-address-parser-api",
     "portal": "https://indian-address-parser-api.vercel.app",
     "sourceName": "India Post All India Pincode Directory (data.gov.in)",
     "sourceUrl": "https://data.gov.in/resource/all-india-pincode-directory-till-last-month",

@@ -4,7 +4,7 @@
   "name": "Indian Address Parser API",
   "one_liner": "Free, keyless REST API for parsing free-text Indian postal addresses and validating PIN codes, districts, states, and delivery status.",
   "category": "Geocoding",
-  "repo": null,
+  "repo": "https://github.com/shrinivas-sn/indian-address-parser-api",
   "source": {
     "name": "India Post All India Pincode Directory (data.gov.in)",
     "url": "https://data.gov.in/resource/all-india-pincode-directory-till-last-month",
