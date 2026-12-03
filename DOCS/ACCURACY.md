@@ -2,7 +2,7 @@
 
 Measured with `npm run accuracy` across `300` non-PII hand-written labelled addresses in `test/fixtures/addresses.labelled.json`, derived strictly from real India Post gazetteer post-office, district, and state names across common Indian formatting patterns (landmarks, missing commas, glued PINs, mixed case, and Latin-script regional spellings).
 
-- **Measured At:** `2026-12-03T06:13:37.217Z`
+- **Measured At:** `2026-12-03`
 - **Test Set Size:** 300 addresses
 
 ## Field-Level Exact Match Accuracy

@@ -59,7 +59,7 @@ if (isMain) {
 
 Measured with \`npm run accuracy\` across \`${count}\` non-PII hand-written labelled addresses in \`test/fixtures/addresses.labelled.json\`, derived strictly from real India Post gazetteer post-office, district, and state names across common Indian formatting patterns (landmarks, missing commas, glued PINs, mixed case, and Latin-script regional spellings).
 
-- **Measured At:** \`${new Date().toISOString()}\`
+- **Measured At:** \`${new Date().toISOString().slice(0, 10)}\`
 - **Test Set Size:** ${count} addresses
 
 ## Field-Level Exact Match Accuracy
