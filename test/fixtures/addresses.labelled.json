@@ -1,0 +1,4202 @@
+[
+  {
+    "id": 1,
+    "pattern": "city_before_pin_landmark",
+    "raw": "Flat 12, MG Road, near City Mall, Bengaluru 560001",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road, near City Mall",
+      "locality": null,
+      "city": "Bengaluru",
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560001"
+    }
+  },
+  {
+    "id": 2,
+    "pattern": "glued_city_pin",
+    "raw": "H.No 4-18, Station Road, Malleswaram, Bengaluru560003",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Station Road",
+      "locality": "Malleswaram S.O",
+      "city": "Bengaluru",
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560003"
+    }
+  },
+  {
+    "id": 3,
+    "pattern": "glued_city_pin",
+    "raw": "Plot 42B, Temple Street, Connaught Place, New Delhi110001",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Connaught Place SO",
+      "city": "New Delhi",
+      "district": "NEW DELHI",
+      "state": "DELHI",
+      "pin": "110001"
+    }
+  },
+  {
+    "id": 4,
+    "pattern": "glued_city_pin",
+    "raw": "Door No 7, Market Lane, Girgaon, Mumbai400004",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane",
+      "locality": "Girgaon S.O",
+      "city": "Mumbai",
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400004"
+    }
+  },
+  {
+    "id": 5,
+    "pattern": "glued_city_pin",
+    "raw": "Shop 3, College Road, Mylapore, Chennai600004",
+    "expected": {
+      "house": "Shop 3",
+      "street": "College Road",
+      "locality": "Mylapore H.O",
+      "city": "Chennai",
+      "district": "CHENNAI",
+      "state": "TAMIL NADU",
+      "pin": "600004"
+    }
+  },
+  {
+    "id": 6,
+    "pattern": "glued_city_pin",
+    "raw": "B-104, Main Bazar Road, Baghbazar, Kolkata700003",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road",
+      "locality": "Baghbazar SO",
+      "city": "Kolkata",
+      "district": "KOLKATA",
+      "state": "WEST BENGAL",
+      "pin": "700003"
+    }
+  },
+  {
+    "id": 7,
+    "pattern": "glued_city_pin",
+    "raw": "22/4A, Canal Bank Road, Charminar, Hyderabad500002",
+    "expected": {
+      "house": "22/4A",
+      "street": "Canal Bank Road",
+      "locality": "Charminar H.O",
+      "city": "Hyderabad",
+      "district": "HYDERABAD",
+      "state": "TELANGANA",
+      "pin": "500002"
+    }
+  },
+  {
+    "id": 8,
+    "pattern": "standard_full",
+    "raw": "Flat 12, MG Road, N.S.Building, South Andamans, Andaman And Nicobar Islands 744101",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road",
+      "locality": "N.S.Building S.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744101"
+    }
+  },
+  {
+    "id": 9,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "H.No 4-18, Market Lane, opp. Clock Tower, Haddo, South Andamans, Andaman And Nicobar Islands - 744102",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Haddo S.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744102"
+    }
+  },
+  {
+    "id": 10,
+    "pattern": "mixed_case_no_commas",
+    "raw": "plot 42b CANAL BANK ROAD dollygunj South Andamans ANDAMAN AND NICOBAR ISLANDS 744103",
+    "expected": {
+      "house": "plot 42b",
+      "street": "CANAL BANK ROAD",
+      "locality": "Dollygunj B.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744103"
+    }
+  },
+  {
+    "id": 11,
+    "pattern": "pin_glued_to_district",
+    "raw": "Door No 7, Link Road, Aberdeen Bazar, South Andamans744104",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Link Road",
+      "locality": "Aberdeen  Bazar S.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744104"
+    }
+  },
+  {
+    "id": 12,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Shop 3, Temple Street, Sippighat, South Andamans, PIN: 744105",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Temple Street",
+      "locality": "Sippighat B.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744105"
+    }
+  },
+  {
+    "id": 13,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "B-104, Main Bazar Road, opp. Bus Stand, Shadipur, South Andamans, Andaman And Nicobar Islands 744106",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Shadipur S.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744106"
+    }
+  },
+  {
+    "id": 14,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "22/4A, Civil Lines Road, Stewertgunj, Andaman And Nicobar Islands PIN-744107",
+    "expected": {
+      "house": "22/4A",
+      "street": "Civil Lines Road",
+      "locality": "Stewertgunj B.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744107"
+    }
+  },
+  {
+    "id": 15,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, CHAKARGOAN, SOUTH ANDAMANS, ANDAMAN AND NICOBAR ISLANDS 744112",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Chakargoan S.O",
+      "city": null,
+      "district": "SOUTH ANDAMANS",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744112"
+    }
+  },
+  {
+    "id": 16,
+    "pattern": "lowercase_compact",
+    "raw": "quarter 15, college road, nimbudera, north and middle andaman, andaman and nicobar islands 744201",
+    "expected": {
+      "house": "quarter 15",
+      "street": "college road",
+      "locality": "Nimbudera B.O",
+      "city": null,
+      "district": "NORTH AND MIDDLE ANDAMAN",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": "744201"
+    }
+  },
+  {
+    "id": 17,
+    "pattern": "no_pin_district_state",
+    "raw": "Block C-8, Hospital Street, opp. Clock Tower, North And Middle Andaman, Andaman And Nicobar Islands",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "NORTH AND MIDDLE ANDAMAN",
+      "state": "ANDAMAN AND NICOBAR ISLANDS",
+      "pin": null
+    }
+  },
+  {
+    "id": 18,
+    "pattern": "standard_full",
+    "raw": "Room 21, MG Road, Gourapur, Prakasam, Andhra Pradesh 504346",
+    "expected": {
+      "house": "Room 21",
+      "street": "MG Road",
+      "locality": "Gourapur B.O",
+      "city": null,
+      "district": "PRAKASAM",
+      "state": "ANDHRA PRADESH",
+      "pin": "504346"
+    }
+  },
+  {
+    "id": 19,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "14/2, Market Lane, behind Panchayat Bhavan, Aravindanagar, Anantapur, Andhra Pradesh - 515001",
+    "expected": {
+      "house": "14/2",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Aravindanagar S.O",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515001"
+    }
+  },
+  {
+    "id": 20,
+    "pattern": "mixed_case_no_commas",
+    "raw": "flat 12 CANAL BANK ROAD bramhanayaleru Anantapur ANDHRA PRADESH 515002",
+    "expected": {
+      "house": "flat 12",
+      "street": "CANAL BANK ROAD",
+      "locality": "Bramhanayaleru B.O",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515002"
+    }
+  },
+  {
+    "id": 21,
+    "pattern": "pin_glued_to_district",
+    "raw": "H.No 4-18, Link Road, AKUTHOTAPALLI, Anantapur515003",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Link Road",
+      "locality": "AKUTHOTAPALLI B.O",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515003"
+    }
+  },
+  {
+    "id": 22,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Temple Street, Somaladoddi, Anantapur, PIN: 515004",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Somaladoddi B.O",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515004"
+    }
+  },
+  {
+    "id": 23,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Door No 7, Main Bazar Road, beside Water Tank, Gandhibazar, Anantapur, Andra Pradesh 515005",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Gandhibazar S.O (Ananthapur)",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515005"
+    }
+  },
+  {
+    "id": 24,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Shop 3, Civil Lines Road, Syndicate Nagar, Andhra Pradesh PIN-515006",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Civil Lines Road",
+      "locality": "Syndicate Nagar",
+      "city": null,
+      "district": "ANANTAPUR",
+      "state": "ANDHRA PRADESH",
+      "pin": "515006"
+    }
+  },
+  {
+    "id": 25,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, NYAMADDALA, SRI SATHYA SAI, ANDHRA PRADESH 515101",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Nyamaddala B.O",
+      "city": null,
+      "district": "SRI SATHYA SAI",
+      "state": "ANDHRA PRADESH",
+      "pin": "515101"
+    }
+  },
+  {
+    "id": 26,
+    "pattern": "lowercase_compact",
+    "raw": "22/4a, college road, bandlapalli, sri sathya sai, andhra pradesh 515110",
+    "expected": {
+      "house": "22/4a",
+      "street": "college road",
+      "locality": "Bandlapalli B.O",
+      "city": null,
+      "district": "SRI SATHYA SAI",
+      "state": "ANDHRA PRADESH",
+      "pin": "515110"
+    }
+  },
+  {
+    "id": 27,
+    "pattern": "no_pin_district_state",
+    "raw": "Unit 9, Hospital Street, behind Panchayat Bhavan, Sri Sathya Sai, Andhra Pradesh",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "SRI SATHYA SAI",
+      "state": "ANDHRA PRADESH",
+      "pin": null
+    }
+  },
+  {
+    "id": 28,
+    "pattern": "standard_full",
+    "raw": "Quarter 15, MG Road, Nafra, West Kameng, Arunachal Pradesh 790001",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "MG Road",
+      "locality": "Nafra B.O",
+      "city": null,
+      "district": "WEST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790001"
+    }
+  },
+  {
+    "id": 29,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Block C-8, Market Lane, opp. Bus Stand, Balemu, West Kameng, Arunachal Pradesh - 790002",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Balemu B.O",
+      "city": null,
+      "district": "WEST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790002"
+    }
+  },
+  {
+    "id": 30,
+    "pattern": "mixed_case_no_commas",
+    "raw": "room 21 CANAL BANK ROAD jigaon West Kameng ARUNACHAL PRADESH 790003",
+    "expected": {
+      "house": "room 21",
+      "street": "CANAL BANK ROAD",
+      "locality": "Jigaon",
+      "city": null,
+      "district": "WEST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790003"
+    }
+  },
+  {
+    "id": 31,
+    "pattern": "pin_glued_to_district",
+    "raw": "14/2, Link Road, Dirang, West Kameng790101",
+    "expected": {
+      "house": "14/2",
+      "street": "Link Road",
+      "locality": "Dirang S.O",
+      "city": null,
+      "district": "WEST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790101"
+    }
+  },
+  {
+    "id": 32,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Flat 12, Temple Street, Bameng, East Kameng, PIN: 790102",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Temple Street",
+      "locality": "Bameng B.O",
+      "city": null,
+      "district": "EAST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790102"
+    }
+  },
+  {
+    "id": 33,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "H.No 4-18, Main Bazar Road, opp. Clock Tower, Khari, Pakke Kessang, Arunachal Pradesh 790103",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Khari",
+      "city": null,
+      "district": "PAKKE KESSANG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790103"
+    }
+  },
+  {
+    "id": 34,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Civil Lines Road, Sakpret, Arunachal Pradesh PIN-790104",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Civil Lines Road",
+      "locality": "Sakpret B.O",
+      "city": null,
+      "district": "TAWANG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790104"
+    }
+  },
+  {
+    "id": 35,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, LHOU, TAWANG, ARUNACHAL PRADESH 790105",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Lhou B.O",
+      "city": null,
+      "district": "TAWANG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790105"
+    }
+  },
+  {
+    "id": 36,
+    "pattern": "lowercase_compact",
+    "raw": "shop 3, college road, gispu, tawang, arunachal pradesh 790106",
+    "expected": {
+      "house": "shop 3",
+      "street": "college road",
+      "locality": "Gispu B.O",
+      "city": null,
+      "district": "TAWANG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": "790106"
+    }
+  },
+  {
+    "id": 37,
+    "pattern": "no_pin_district_state",
+    "raw": "B-104, Hospital Street, opp. Bus Stand, West Kameng, Arunachal Pradesh",
+    "expected": {
+      "house": "B-104",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "WEST KAMENG",
+      "state": "ARUNACHAL PRADESH",
+      "pin": null
+    }
+  },
+  {
+    "id": 38,
+    "pattern": "standard_full",
+    "raw": "22/4A, MG Road, Uzanbazar, Kamrup Metro, Assam 781001",
+    "expected": {
+      "house": "22/4A",
+      "street": "MG Road",
+      "locality": "Uzanbazar S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781001"
+    }
+  },
+  {
+    "id": 39,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Unit 9, Market Lane, beside Water Tank, IBC Guwahati, Kamrup Metro, Assam - 781002",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "IBC Guwahati P.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781002"
+    }
+  },
+  {
+    "id": 40,
+    "pattern": "mixed_case_no_commas",
+    "raw": "quarter 15 CANAL BANK ROAD assam tribune Kamrup Metro ASSAM 781003",
+    "expected": {
+      "house": "quarter 15",
+      "street": "CANAL BANK ROAD",
+      "locality": "Assam Tribune S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781003"
+    }
+  },
+  {
+    "id": 41,
+    "pattern": "pin_glued_to_district",
+    "raw": "Block C-8, Link Road, Kharguli, Kamrup Metro781004",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Link Road",
+      "locality": "Kharguli S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781004"
+    }
+  },
+  {
+    "id": 42,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Room 21, Temple Street, Japorigog, Kamrup Metro, PIN: 781005",
+    "expected": {
+      "house": "Room 21",
+      "street": "Temple Street",
+      "locality": "Japorigog B.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781005"
+    }
+  },
+  {
+    "id": 43,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "14/2, Main Bazar Road, behind Panchayat Bhavan, Assam Sachivalaya, Kamrup Metro, Assam 781006",
+    "expected": {
+      "house": "14/2",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Assam Sachivalaya S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781006"
+    }
+  },
+  {
+    "id": 44,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Flat 12, Civil Lines Road, Lachitnagar, Assam PIN-781007",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Civil Lines Road",
+      "locality": "Lachitnagar S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781007"
+    }
+  },
+  {
+    "id": 45,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, REHABARI, KAMRUP METRO, ASSAM 781008",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Rehabari S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781008"
+    }
+  },
+  {
+    "id": 46,
+    "pattern": "lowercase_compact",
+    "raw": "plot 42b, college road, bharalumukh, kamrup metro, assam 781009",
+    "expected": {
+      "house": "plot 42b",
+      "street": "college road",
+      "locality": "Bharalumukh S.O",
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": "781009"
+    }
+  },
+  {
+    "id": 47,
+    "pattern": "no_pin_district_state",
+    "raw": "Door No 7, Hospital Street, beside Water Tank, Kamrup Metro, Assam",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "KAMRUP METRO",
+      "state": "ASSAM",
+      "pin": null
+    }
+  },
+  {
+    "id": 48,
+    "pattern": "standard_full",
+    "raw": "Shop 3, MG Road, POSTAL PARK, Patna, Bihar 800001",
+    "expected": {
+      "house": "Shop 3",
+      "street": "MG Road",
+      "locality": "POSTAL PARK SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800001"
+    }
+  },
+  {
+    "id": 49,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "B-104, Market Lane, opp. Clock Tower, PAKRI, Patna, Bihar - 800002",
+    "expected": {
+      "house": "B-104",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "PAKRI BO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800002"
+    }
+  },
+  {
+    "id": 50,
+    "pattern": "mixed_case_no_commas",
+    "raw": "22/4a CANAL BANK ROAD kadamkuan Patna BIHAR 800003",
+    "expected": {
+      "house": "22/4a",
+      "street": "CANAL BANK ROAD",
+      "locality": "Kadamkuan SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800003"
+    }
+  },
+  {
+    "id": 51,
+    "pattern": "pin_glued_to_district",
+    "raw": "Unit 9, Link Road, Machhuatoli, Patna800004",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Link Road",
+      "locality": "Machhuatoli SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800004"
+    }
+  },
+  {
+    "id": 52,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Temple Street, Patna University, Patna, PIN: 800005",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Temple Street",
+      "locality": "Patna University SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800005"
+    }
+  },
+  {
+    "id": 53,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Block C-8, Main Bazar Road, opp. Bus Stand, Mahendru, Patna, Bihaar 800006",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Mahendru SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800006"
+    }
+  },
+  {
+    "id": 54,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Room 21, Civil Lines Road, Nadghat, Bihar PIN-800007",
+    "expected": {
+      "house": "Room 21",
+      "street": "Civil Lines Road",
+      "locality": "Nadghat BO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800007"
+    }
+  },
+  {
+    "id": 55,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, CHAUKSHIKARPUR, PATNA, BIHAR 800008",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "CHAUKSHIKARPUR SO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800008"
+    }
+  },
+  {
+    "id": 56,
+    "pattern": "lowercase_compact",
+    "raw": "flat 12, college road, kothia, patna, bihar 800009",
+    "expected": {
+      "house": "flat 12",
+      "street": "college road",
+      "locality": "Kothia BO",
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": "800009"
+    }
+  },
+  {
+    "id": 57,
+    "pattern": "no_pin_district_state",
+    "raw": "H.No 4-18, Hospital Street, opp. Clock Tower, Patna, Bihar",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "PATNA",
+      "state": "BIHAR",
+      "pin": null
+    }
+  },
+  {
+    "id": 58,
+    "pattern": "standard_full",
+    "raw": "Plot 42B, MG Road, Vidhansadan, Chandigarh, Chandigarh 160001",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "MG Road",
+      "locality": "Vidhansadan SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160001"
+    }
+  },
+  {
+    "id": 59,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Door No 7, Market Lane, behind Panchayat Bhavan, Ind Area Chandigarh, Chandigarh, Chandigarh - 160002",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Ind Area Chandigarh SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160002"
+    }
+  },
+  {
+    "id": 60,
+    "pattern": "mixed_case_no_commas",
+    "raw": "shop 3 CANAL BANK ROAD aerodrome Chandigarh CHANDIGARH 160003",
+    "expected": {
+      "house": "shop 3",
+      "street": "CANAL BANK ROAD",
+      "locality": "Aerodrome SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160003"
+    }
+  },
+  {
+    "id": 61,
+    "pattern": "pin_glued_to_district",
+    "raw": "B-104, Link Road, Airforce Highground, Chandigarh160004",
+    "expected": {
+      "house": "B-104",
+      "street": "Link Road",
+      "locality": "Airforce Highground SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160004"
+    }
+  },
+  {
+    "id": 62,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "22/4A, Temple Street, NDC Chandigarh, Chandigarh, PIN: 160006",
+    "expected": {
+      "house": "22/4A",
+      "street": "Temple Street",
+      "locality": "NDC Chandigarh",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160006"
+    }
+  },
+  {
+    "id": 63,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Unit 9, Main Bazar Road, beside Water Tank, Engg College, Chandigarh, Chandigarh 160012",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Engg College SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160012"
+    }
+  },
+  {
+    "id": 64,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Civil Lines Road, Tira, Chandigarh PIN-160014",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Civil Lines Road",
+      "locality": "Tira BO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160014"
+    }
+  },
+  {
+    "id": 65,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, RAJ BHAWAN CHANDIGARH, CHANDIGARH, CHANDIGARH 160019",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Raj Bhawan SO Chandigarh",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160019"
+    }
+  },
+  {
+    "id": 66,
+    "pattern": "lowercase_compact",
+    "raw": "room 21, college road, maloya colony, chandigarh, chandigarh 160025",
+    "expected": {
+      "house": "room 21",
+      "street": "college road",
+      "locality": "Maloya Colony SO",
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": "160025"
+    }
+  },
+  {
+    "id": 67,
+    "pattern": "no_pin_district_state",
+    "raw": "14/2, Hospital Street, behind Panchayat Bhavan, Chandigarh, Chandigarh",
+    "expected": {
+      "house": "14/2",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "CHANDIGARH",
+      "state": "CHANDIGARH",
+      "pin": null
+    }
+  },
+  {
+    "id": 68,
+    "pattern": "standard_full",
+    "raw": "Flat 12, MG Road, NDC BIKANER, Raipur, Chhattisgarh 334002",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road",
+      "locality": "NDC BIKANER",
+      "city": null,
+      "district": "RAIPUR",
+      "state": "CHHATTISGARH",
+      "pin": "334002"
+    }
+  },
+  {
+    "id": 69,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "H.No 4-18, Market Lane, opp. Bus Stand, Jawahar Market Bhilai, Durg, Chhattisgarh - 490001",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Jawahar Market Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490001"
+    }
+  },
+  {
+    "id": 70,
+    "pattern": "mixed_case_no_commas",
+    "raw": "plot 42b CANAL BANK ROAD maroda bhilai Durg CHHATTISGARH 490006",
+    "expected": {
+      "house": "plot 42b",
+      "street": "CANAL BANK ROAD",
+      "locality": "Maroda Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490006"
+    }
+  },
+  {
+    "id": 71,
+    "pattern": "pin_glued_to_district",
+    "raw": "Door No 7, Link Road, Bhilai West, Durg490009",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Link Road",
+      "locality": "Bhilai West SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490009"
+    }
+  },
+  {
+    "id": 72,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Shop 3, Temple Street, New Khursipar Bhilai, Durg, PIN: 490011",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Temple Street",
+      "locality": "New Khursipar Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490011"
+    }
+  },
+  {
+    "id": 73,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "B-104, Main Bazar Road, opp. Clock Tower, Smriti Nagar Bhilai, Durg, Chhattisgarh 490020",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Smriti Nagar Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490020"
+    }
+  },
+  {
+    "id": 74,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "22/4A, Civil Lines Road, Sirsakala, Chhattisgarh PIN-490021",
+    "expected": {
+      "house": "22/4A",
+      "street": "Civil Lines Road",
+      "locality": "Sirsakala BO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490021"
+    }
+  },
+  {
+    "id": 75,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, S A F LINES BHILAI, DURG, CHHATTISGARH 490022",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "S A F Lines Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490022"
+    }
+  },
+  {
+    "id": 76,
+    "pattern": "lowercase_compact",
+    "raw": "quarter 15, college road, supela bhilai, durg, chhattisgarh 490023",
+    "expected": {
+      "house": "quarter 15",
+      "street": "college road",
+      "locality": "Supela Bhilai SO",
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": "490023"
+    }
+  },
+  {
+    "id": 77,
+    "pattern": "no_pin_district_state",
+    "raw": "Block C-8, Hospital Street, opp. Bus Stand, Durg, Chhattisgarh",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "DURG",
+      "state": "CHHATTISGARH",
+      "pin": null
+    }
+  },
+  {
+    "id": 78,
+    "pattern": "standard_full",
+    "raw": "Room 21, MG Road, Baroda House, New Delhi, Delhi 110001",
+    "expected": {
+      "house": "Room 21",
+      "street": "MG Road",
+      "locality": "Baroda House SO",
+      "city": null,
+      "district": "NEW DELHI",
+      "state": "DELHI",
+      "pin": "110001"
+    }
+  },
+  {
+    "id": 79,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "14/2, Market Lane, beside Water Tank, AGCR, Central, Delhi - 110002",
+    "expected": {
+      "house": "14/2",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "AGCR SO",
+      "city": null,
+      "district": "CENTRAL",
+      "state": "DELHI",
+      "pin": "110002"
+    }
+  },
+  {
+    "id": 80,
+    "pattern": "mixed_case_no_commas",
+    "raw": "flat 12 CANAL BANK ROAD c g o complex New Delhi DELHI 110003",
+    "expected": {
+      "house": "flat 12",
+      "street": "CANAL BANK ROAD",
+      "locality": "C G O Complex SO",
+      "city": null,
+      "district": "NEW DELHI",
+      "state": "DELHI",
+      "pin": "110003"
+    }
+  },
+  {
+    "id": 81,
+    "pattern": "pin_glued_to_district",
+    "raw": "H.No 4-18, Link Road, Rashtrapati Bhawan, New Delhi110004",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Link Road",
+      "locality": "Rashtrapati Bhawan SO",
+      "city": null,
+      "district": "NEW DELHI",
+      "state": "DELHI",
+      "pin": "110004"
+    }
+  },
+  {
+    "id": 82,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Temple Street, Desh Bandhu Gupta Road, Central, PIN: 110005",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Desh Bandhu Gupta Road SO",
+      "city": null,
+      "district": "CENTRAL",
+      "state": "DELHI",
+      "pin": "110005"
+    }
+  },
+  {
+    "id": 83,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Door No 7, Main Bazar Road, behind Panchayat Bhavan, Delhi, North, Nayi Dilli 110006",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Delhi GPO",
+      "city": null,
+      "district": "NORTH",
+      "state": "DELHI",
+      "pin": "110006"
+    }
+  },
+  {
+    "id": 84,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Shop 3, Civil Lines Road, Rana Pratap Bagh, Delhi PIN-110007",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Civil Lines Road",
+      "locality": "Rana Pratap Bagh SO",
+      "city": null,
+      "district": "NORTH",
+      "state": "DELHI",
+      "pin": "110007"
+    }
+  },
+  {
+    "id": 85,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, PATEL NAGAR EAST, WEST, DELHI 110008",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Patel Nagar East SO",
+      "city": null,
+      "district": "WEST",
+      "state": "DELHI",
+      "pin": "110008"
+    }
+  },
+  {
+    "id": 86,
+    "pattern": "lowercase_compact",
+    "raw": "22/4a, college road, gtb nagar, north, delhi 110009",
+    "expected": {
+      "house": "22/4a",
+      "street": "college road",
+      "locality": "GTB Nagar SO",
+      "city": null,
+      "district": "NORTH",
+      "state": "DELHI",
+      "pin": "110009"
+    }
+  },
+  {
+    "id": 87,
+    "pattern": "no_pin_district_state",
+    "raw": "Unit 9, Hospital Street, beside Water Tank, New Delhi, Delhi",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "NEW DELHI",
+      "state": "DELHI",
+      "pin": null
+    }
+  },
+  {
+    "id": 88,
+    "pattern": "standard_full",
+    "raw": "Quarter 15, MG Road, Panaji, North Goa, Goa 403001",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "MG Road",
+      "locality": "Panaji H.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403001"
+    }
+  },
+  {
+    "id": 89,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Block C-8, Market Lane, opp. Clock Tower, Caranzalem, North Goa, Goa - 403002",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Caranzalem S.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403002"
+    }
+  },
+  {
+    "id": 90,
+    "pattern": "mixed_case_no_commas",
+    "raw": "room 21 CANAL BANK ROAD nio dona paula North Goa GOA 403004",
+    "expected": {
+      "house": "room 21",
+      "street": "CANAL BANK ROAD",
+      "locality": "Nio Dona Paula S.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403004"
+    }
+  },
+  {
+    "id": 91,
+    "pattern": "pin_glued_to_district",
+    "raw": "14/2, Link Road, Santa Cruz, North Goa403005",
+    "expected": {
+      "house": "14/2",
+      "street": "Link Road",
+      "locality": "Santa Cruz S.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403005"
+    }
+  },
+  {
+    "id": 92,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Flat 12, Temple Street, Chimbel, North Goa, PIN: 403006",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Temple Street",
+      "locality": "Chimbel B.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403006"
+    }
+  },
+  {
+    "id": 93,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "H.No 4-18, Main Bazar Road, opp. Bus Stand, Salvador Do Mundo, North Goa, Goa 403101",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Salvador Do Mundo B.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403101"
+    }
+  },
+  {
+    "id": 94,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Civil Lines Road, Chorao, Goa PIN-403102",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Civil Lines Road",
+      "locality": "Chorao S.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403102"
+    }
+  },
+  {
+    "id": 95,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, SHIRODA, SOUTH GOA, GOA 403103",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Shiroda S.O (South Goa)",
+      "city": null,
+      "district": "SOUTH GOA",
+      "state": "GOA",
+      "pin": "403103"
+    }
+  },
+  {
+    "id": 96,
+    "pattern": "lowercase_compact",
+    "raw": "shop 3, college road, mandur, north goa, goa 403104",
+    "expected": {
+      "house": "shop 3",
+      "street": "college road",
+      "locality": "Mandur B.O",
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": "403104"
+    }
+  },
+  {
+    "id": 97,
+    "pattern": "no_pin_district_state",
+    "raw": "B-104, Hospital Street, opp. Clock Tower, North Goa, Goa",
+    "expected": {
+      "house": "B-104",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "NORTH GOA",
+      "state": "GOA",
+      "pin": null
+    }
+  },
+  {
+    "id": 98,
+    "pattern": "standard_full",
+    "raw": "22/4A, MG Road, Rajkot Mochi Bazar, Rajkot, Gujarat 360001",
+    "expected": {
+      "house": "22/4A",
+      "street": "MG Road",
+      "locality": "Rajkot Mochi Bazar SO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360001"
+    }
+  },
+  {
+    "id": 99,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Unit 9, Market Lane, behind Panchayat Bhavan, Rajkot Bhaktinagar, Rajkot, Gujarat - 360002",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Rajkot Bhaktinagar SO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360002"
+    }
+  },
+  {
+    "id": 100,
+    "pattern": "mixed_case_no_commas",
+    "raw": "quarter 15 CANAL BANK ROAD kagadadi Rajkot GUJARAT 360003",
+    "expected": {
+      "house": "quarter 15",
+      "street": "CANAL BANK ROAD",
+      "locality": "Kagadadi BO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360003"
+    }
+  },
+  {
+    "id": 101,
+    "pattern": "pin_glued_to_district",
+    "raw": "Block C-8, Link Road, Vavdi, Rajkot360004",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Link Road",
+      "locality": "Vavdi BO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360004"
+    }
+  },
+  {
+    "id": 102,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Room 21, Temple Street, Kankot, Rajkot, PIN: 360005",
+    "expected": {
+      "house": "Room 21",
+      "street": "Temple Street",
+      "locality": "Kankot BO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360005"
+    }
+  },
+  {
+    "id": 103,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "14/2, Main Bazar Road, beside Water Tank, Rajkot Bhomeswar NDT, Rajkot, Gujrat 360006",
+    "expected": {
+      "house": "14/2",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Rajkot Bhomeswar NDT SO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360006"
+    }
+  },
+  {
+    "id": 104,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Flat 12, Civil Lines Road, Rajkot Raiya Road, Gujarat PIN-360007",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Civil Lines Road",
+      "locality": "Rajkot Raiya Road SO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360007"
+    }
+  },
+  {
+    "id": 105,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, PADASAN, RAJKOT, GUJARAT 360020",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Padasan BO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360020"
+    }
+  },
+  {
+    "id": 106,
+    "pattern": "lowercase_compact",
+    "raw": "plot 42b, college road, devgam, rajkot, gujarat 360021",
+    "expected": {
+      "house": "plot 42b",
+      "street": "college road",
+      "locality": "Devgam BO",
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": "360021"
+    }
+  },
+  {
+    "id": 107,
+    "pattern": "no_pin_district_state",
+    "raw": "Door No 7, Hospital Street, behind Panchayat Bhavan, Rajkot, Gujarat",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "RAJKOT",
+      "state": "GUJARAT",
+      "pin": null
+    }
+  },
+  {
+    "id": 108,
+    "pattern": "standard_full",
+    "raw": "Shop 3, MG Road, Faridabad NIT, Faridabad, Haryana 121001",
+    "expected": {
+      "house": "Shop 3",
+      "street": "MG Road",
+      "locality": "Faridabad NIT HO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121001"
+    }
+  },
+  {
+    "id": 109,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "B-104, Market Lane, opp. Bus Stand, Faridabad City, Faridabad, Haryana - 121002",
+    "expected": {
+      "house": "B-104",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Faridabad City SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121002"
+    }
+  },
+  {
+    "id": 110,
+    "pattern": "mixed_case_no_commas",
+    "raw": "22/4a CANAL BANK ROAD tilpat Faridabad HARYANA 121003",
+    "expected": {
+      "house": "22/4a",
+      "street": "CANAL BANK ROAD",
+      "locality": "Tilpat BO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121003"
+    }
+  },
+  {
+    "id": 111,
+    "pattern": "pin_glued_to_district",
+    "raw": "Unit 9, Link Road, Baroli, Faridabad121004",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Link Road",
+      "locality": "Baroli BO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121004"
+    }
+  },
+  {
+    "id": 112,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Temple Street, Jawahar Colony Faridabad, Faridabad, PIN: 121005",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Temple Street",
+      "locality": "Jawahar Colony Faridabad SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121005"
+    }
+  },
+  {
+    "id": 113,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Block C-8, Main Bazar Road, opp. Clock Tower, GT Road Faridabad, Faridabad, Haryana 121006",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "GT Road Faridabad SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121006"
+    }
+  },
+  {
+    "id": 114,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Room 21, Civil Lines Road, Escortsnagar Faridabad, Haryana PIN-121007",
+    "expected": {
+      "house": "Room 21",
+      "street": "Civil Lines Road",
+      "locality": "Escortsnagar Faridabad SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121007"
+    }
+  },
+  {
+    "id": 115,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, SURAJKUND FARIDABAD, FARIDABAD, HARYANA 121009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Surajkund Faridabad SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121009"
+    }
+  },
+  {
+    "id": 116,
+    "pattern": "lowercase_compact",
+    "raw": "flat 12, college road, nhpc colony faridabad, faridabad, haryana 121010",
+    "expected": {
+      "house": "flat 12",
+      "street": "college road",
+      "locality": "Nhpc Colony Faridabad SO",
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": "121010"
+    }
+  },
+  {
+    "id": 117,
+    "pattern": "no_pin_district_state",
+    "raw": "H.No 4-18, Hospital Street, opp. Bus Stand, Faridabad, Haryana",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "FARIDABAD",
+      "state": "HARYANA",
+      "pin": null
+    }
+  },
+  {
+    "id": 118,
+    "pattern": "standard_full",
+    "raw": "Plot 42B, MG Road, Busstand, Shimla, Himachal Pradesh 171001",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "MG Road",
+      "locality": "Busstand SO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171001"
+    }
+  },
+  {
+    "id": 119,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Door No 7, Market Lane, beside Water Tank, Shimla East, Shimla, Himachal Pradesh - 171002",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "Shimla East SO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171002"
+    }
+  },
+  {
+    "id": 120,
+    "pattern": "mixed_case_no_commas",
+    "raw": "shop 3 CANAL BANK ROAD kaithu Shimla HIMACHAL PRADESH 171003",
+    "expected": {
+      "house": "shop 3",
+      "street": "CANAL BANK ROAD",
+      "locality": "Kaithu BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171003"
+    }
+  },
+  {
+    "id": 121,
+    "pattern": "pin_glued_to_district",
+    "raw": "B-104, Link Road, Nabha Estate, Shimla171004",
+    "expected": {
+      "house": "B-104",
+      "street": "Link Road",
+      "locality": "Nabha Estate BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171004"
+    }
+  },
+  {
+    "id": 122,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "22/4A, Temple Street, Chaili, Shimla, PIN: 171005",
+    "expected": {
+      "house": "22/4A",
+      "street": "Temple Street",
+      "locality": "Chaili BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171005"
+    }
+  },
+  {
+    "id": 123,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Unit 9, Main Bazar Road, behind Panchayat Bhavan, Malyana, Shimla, Himachal Pradesh 171006",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Malyana BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171006"
+    }
+  },
+  {
+    "id": 124,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Civil Lines Road, Ghaini, Himachal Pradesh PIN-171007",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Civil Lines Road",
+      "locality": "Ghaini BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171007"
+    }
+  },
+  {
+    "id": 125,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, JUTOGH, SHIMLA, HIMACHAL PRADESH 171008",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Jutogh SO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171008"
+    }
+  },
+  {
+    "id": 126,
+    "pattern": "lowercase_compact",
+    "raw": "room 21, college road, rajhana, shimla, himachal pradesh 171009",
+    "expected": {
+      "house": "room 21",
+      "street": "college road",
+      "locality": "Rajhana BO",
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": "171009"
+    }
+  },
+  {
+    "id": 127,
+    "pattern": "no_pin_district_state",
+    "raw": "14/2, Hospital Street, beside Water Tank, Shimla, Himachal Pradesh",
+    "expected": {
+      "house": "14/2",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "SHIMLA",
+      "state": "HIMACHAL PRADESH",
+      "pin": null
+    }
+  },
+  {
+    "id": 128,
+    "pattern": "standard_full",
+    "raw": "Flat 12, MG Road, Bakshinagar, Jammu, Jammu And Kashmir 180001",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road",
+      "locality": "Bakshinagar SO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180001"
+    }
+  },
+  {
+    "id": 129,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "H.No 4-18, Market Lane, opp. Clock Tower, Gho Manhasan, Jammu, Jammu And Kashmir - 180002",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Gho Manhasan BO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180002"
+    }
+  },
+  {
+    "id": 130,
+    "pattern": "mixed_case_no_commas",
+    "raw": "plot 42b CANAL BANK ROAD mandal Jammu JAMMU AND KASHMIR 180003",
+    "expected": {
+      "house": "plot 42b",
+      "street": "CANAL BANK ROAD",
+      "locality": "Mandal BO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180003"
+    }
+  },
+  {
+    "id": 131,
+    "pattern": "pin_glued_to_district",
+    "raw": "Door No 7, Link Road, Guru Nanak Nagar Jammu, Jammu180004",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Link Road",
+      "locality": "Guru Nanak Nagar SO Jammu",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180004"
+    }
+  },
+  {
+    "id": 132,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Shop 3, Temple Street, Karan Nagar Jammu, Jammu, PIN: 180005",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Temple Street",
+      "locality": "Karan Nagar SO Jammu",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180005"
+    }
+  },
+  {
+    "id": 133,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "B-104, Main Bazar Road, opp. Bus Stand, New University Campus, Jammu, Jammu And Kashmir 180006",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "New University Campus SO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180006"
+    }
+  },
+  {
+    "id": 134,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "22/4A, Civil Lines Road, Janipur, Jammu And Kashmir PIN-180007",
+    "expected": {
+      "house": "22/4A",
+      "street": "Civil Lines Road",
+      "locality": "Janipur SO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180007"
+    }
+  },
+  {
+    "id": 135,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, SKUASTCHATHA, JAMMU, JAMMU AND KASHMIR 180009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "SKUASTCHATHA SO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180009"
+    }
+  },
+  {
+    "id": 136,
+    "pattern": "lowercase_compact",
+    "raw": "quarter 15, college road, gangyal, jammu, jammu and kashmir 180010",
+    "expected": {
+      "house": "quarter 15",
+      "street": "college road",
+      "locality": "Gangyal SO",
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": "180010"
+    }
+  },
+  {
+    "id": 137,
+    "pattern": "no_pin_district_state",
+    "raw": "Block C-8, Hospital Street, opp. Clock Tower, Jammu, Jammu And Kashmir",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "JAMMU",
+      "state": "JAMMU AND KASHMIR",
+      "pin": null
+    }
+  },
+  {
+    "id": 138,
+    "pattern": "standard_full",
+    "raw": "Room 21, MG Road, Itahari, Godda, Jharkhand 813206",
+    "expected": {
+      "house": "Room 21",
+      "street": "MG Road",
+      "locality": "Itahari BO",
+      "city": null,
+      "district": "GODDA",
+      "state": "JHARKHAND",
+      "pin": "813206"
+    }
+  },
+  {
+    "id": 139,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "14/2, Market Lane, behind Panchayat Bhavan, Boarijore, Godda, Jharkhand - 813208",
+    "expected": {
+      "house": "14/2",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Boarijore BO",
+      "city": null,
+      "district": "GODDA",
+      "state": "JHARKHAND",
+      "pin": "813208"
+    }
+  },
+  {
+    "id": 140,
+    "pattern": "mixed_case_no_commas",
+    "raw": "flat 12 CANAL BANK ROAD bandarjori Dumka JHARKHAND 814101",
+    "expected": {
+      "house": "flat 12",
+      "street": "CANAL BANK ROAD",
+      "locality": "Bandarjori SO",
+      "city": null,
+      "district": "DUMKA",
+      "state": "JHARKHAND",
+      "pin": "814101"
+    }
+  },
+  {
+    "id": 141,
+    "pattern": "pin_glued_to_district",
+    "raw": "H.No 4-18, Link Road, Bariranbahiyar, Dumka814102",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Link Road",
+      "locality": "Bariranbahiyar BO",
+      "city": null,
+      "district": "DUMKA",
+      "state": "JHARKHAND",
+      "pin": "814102"
+    }
+  },
+  {
+    "id": 142,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Temple Street, Astajora, Dumka, PIN: 814103",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Astajora BO",
+      "city": null,
+      "district": "DUMKA",
+      "state": "JHARKHAND",
+      "pin": "814103"
+    }
+  },
+  {
+    "id": 143,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Door No 7, Main Bazar Road, beside Water Tank, Bando Haripur, Dumka, Jharkhand 814110",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Bando Haripur BO",
+      "city": null,
+      "district": "DUMKA",
+      "state": "JHARKHAND",
+      "pin": "814110"
+    }
+  },
+  {
+    "id": 144,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Shop 3, Civil Lines Road, Kushchira, Jharkhand PIN-814111",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Civil Lines Road",
+      "locality": "Kushchira B.O",
+      "city": null,
+      "district": "PAKUR",
+      "state": "JHARKHAND",
+      "pin": "814111"
+    }
+  },
+  {
+    "id": 145,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, JHAUNSAGARHI, DEOGHAR, JHARKHAND 814112",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Jhaunsagarhi SO",
+      "city": null,
+      "district": "DEOGHAR",
+      "state": "JHARKHAND",
+      "pin": "814112"
+    }
+  },
+  {
+    "id": 146,
+    "pattern": "lowercase_compact",
+    "raw": "22/4a, college road, kusmaha, deoghar, jharkhand 814113",
+    "expected": {
+      "house": "22/4a",
+      "street": "college road",
+      "locality": "Kusmaha BO",
+      "city": null,
+      "district": "DEOGHAR",
+      "state": "JHARKHAND",
+      "pin": "814113"
+    }
+  },
+  {
+    "id": 147,
+    "pattern": "no_pin_district_state",
+    "raw": "Unit 9, Hospital Street, behind Panchayat Bhavan, Deoghar, Jharkhand",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "DEOGHAR",
+      "state": "JHARKHAND",
+      "pin": null
+    }
+  },
+  {
+    "id": 148,
+    "pattern": "standard_full",
+    "raw": "Quarter 15, MG Road, Dr. Ambedkar Veedhi, Bengaluru Urban, Karnataka 560001",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "MG Road",
+      "locality": "Dr. Ambedkar Veedhi S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560001"
+    }
+  },
+  {
+    "id": 149,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Block C-8, Market Lane, opp. Bus Stand, Bengaluru City, Bengaluru Urban, Karnataka - 560002",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Bengaluru City S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560002"
+    }
+  },
+  {
+    "id": 150,
+    "pattern": "mixed_case_no_commas",
+    "raw": "room 21 CANAL BANK ROAD swimming pool extn Bengaluru Urban KARNATAKA 560003",
+    "expected": {
+      "house": "room 21",
+      "street": "CANAL BANK ROAD",
+      "locality": "Swimming Pool Extn S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560003"
+    }
+  },
+  {
+    "id": 151,
+    "pattern": "pin_glued_to_district",
+    "raw": "14/2, Link Road, Basavanagudi, Bengaluru Urban560004",
+    "expected": {
+      "house": "14/2",
+      "street": "Link Road",
+      "locality": "Basavanagudi H.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560004"
+    }
+  },
+  {
+    "id": 152,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Flat 12, Temple Street, Fraser Town, Bengaluru Urban, PIN: 560005",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Temple Street",
+      "locality": "Fraser Town S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560005"
+    }
+  },
+  {
+    "id": 153,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "H.No 4-18, Main Bazar Road, opp. Clock Tower, Training Command IAF, Bengaluru Urban, Karnatak 560006",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Training Command IAF S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560006"
+    }
+  },
+  {
+    "id": 154,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Civil Lines Road, Agram, Karnataka PIN-560007",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Civil Lines Road",
+      "locality": "Agram S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560007"
+    }
+  },
+  {
+    "id": 155,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, H A L II STAGE, BENGALURU URBAN, KARNATAKA 560008",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "H A L II Stage H.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560008"
+    }
+  },
+  {
+    "id": 156,
+    "pattern": "lowercase_compact",
+    "raw": "shop 3, college road, k. g. road, bengaluru urban, karnataka 560009",
+    "expected": {
+      "house": "shop 3",
+      "street": "college road",
+      "locality": "K. G. Road S.O",
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": "560009"
+    }
+  },
+  {
+    "id": 157,
+    "pattern": "no_pin_district_state",
+    "raw": "B-104, Hospital Street, opp. Bus Stand, Bengaluru Urban, Karnataka",
+    "expected": {
+      "house": "B-104",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "BENGALURU URBAN",
+      "state": "KARNATAKA",
+      "pin": null
+    }
+  },
+  {
+    "id": 158,
+    "pattern": "standard_full",
+    "raw": "22/4A, MG Road, Melanikuzhi, Kozhikode, Kerala 612906",
+    "expected": {
+      "house": "22/4A",
+      "street": "MG Road",
+      "locality": "Melanikuzhi SO",
+      "city": null,
+      "district": "KOZHIKODE",
+      "state": "KERALA",
+      "pin": "612906"
+    }
+  },
+  {
+    "id": 159,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Unit 9, Market Lane, beside Water Tank, Kannur Railway Station, Kannur, Kerala - 670001",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "Kannur Railway Station SO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670001"
+    }
+  },
+  {
+    "id": 160,
+    "pattern": "mixed_case_no_commas",
+    "raw": "quarter 15 CANAL BANK ROAD civil station kannur Kannur KERALA 670002",
+    "expected": {
+      "house": "quarter 15",
+      "street": "CANAL BANK ROAD",
+      "locality": "Civil Station Kannur SO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670002"
+    }
+  },
+  {
+    "id": 161,
+    "pattern": "pin_glued_to_district",
+    "raw": "Block C-8, Link Road, Katalayi, Kannur670003",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Link Road",
+      "locality": "Katalayi BO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670003"
+    }
+  },
+  {
+    "id": 162,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Room 21, Temple Street, Pallikunnu, Kannur, PIN: 670004",
+    "expected": {
+      "house": "Room 21",
+      "street": "Temple Street",
+      "locality": "Pallikunnu SO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670004"
+    }
+  },
+  {
+    "id": 163,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "14/2, Main Bazar Road, behind Panchayat Bhavan, Kottali, Kannur, Kerala 670005",
+    "expected": {
+      "house": "14/2",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Kottali BO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670005"
+    }
+  },
+  {
+    "id": 164,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Flat 12, Civil Lines Road, Kappad, Kerala PIN-670006",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Civil Lines Road",
+      "locality": "Kappad BO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670006"
+    }
+  },
+  {
+    "id": 165,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, THOTTADA, KANNUR, KERALA 670007",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Thottada SO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670007"
+    }
+  },
+  {
+    "id": 166,
+    "pattern": "lowercase_compact",
+    "raw": "plot 42b, college road, alavil, kannur, kerala 670008",
+    "expected": {
+      "house": "plot 42b",
+      "street": "college road",
+      "locality": "Alavil SO",
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": "670008"
+    }
+  },
+  {
+    "id": 167,
+    "pattern": "no_pin_district_state",
+    "raw": "Door No 7, Hospital Street, beside Water Tank, Kannur, Kerala",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "KANNUR",
+      "state": "KERALA",
+      "pin": null
+    }
+  },
+  {
+    "id": 168,
+    "pattern": "standard_full",
+    "raw": "Shop 3, MG Road, Chuchul, Leh Ladakh, Ladakh 194101",
+    "expected": {
+      "house": "Shop 3",
+      "street": "MG Road",
+      "locality": "Chuchul B.O",
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": "194101"
+    }
+  },
+  {
+    "id": 169,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "B-104, Market Lane, opp. Clock Tower, Matayan, Kargil, Ladakh - 194102",
+    "expected": {
+      "house": "B-104",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Matayan B.O",
+      "city": null,
+      "district": "KARGIL",
+      "state": "LADAKH",
+      "pin": "194102"
+    }
+  },
+  {
+    "id": 170,
+    "pattern": "mixed_case_no_commas",
+    "raw": "22/4a CANAL BANK ROAD saliskot Kargil LADAKH 194103",
+    "expected": {
+      "house": "22/4a",
+      "street": "CANAL BANK ROAD",
+      "locality": "SALISKOT B.O",
+      "city": null,
+      "district": "KARGIL",
+      "state": "LADAKH",
+      "pin": "194103"
+    }
+  },
+  {
+    "id": 171,
+    "pattern": "pin_glued_to_district",
+    "raw": "Unit 9, Link Road, STOK, Leh Ladakh194104",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Link Road",
+      "locality": "STOK B.O",
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": "194104"
+    }
+  },
+  {
+    "id": 172,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Temple Street, Baroo, Kargil, PIN: 194105",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Temple Street",
+      "locality": "Baroo S.O",
+      "city": null,
+      "district": "KARGIL",
+      "state": "LADAKH",
+      "pin": "194105"
+    }
+  },
+  {
+    "id": 173,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Block C-8, Main Bazar Road, opp. Bus Stand, Biama, Leh Ladakh, Ladakh 194106",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Biama B.O",
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": "194106"
+    }
+  },
+  {
+    "id": 174,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Room 21, Civil Lines Road, LIKIR, Ladakh PIN-194107",
+    "expected": {
+      "house": "Room 21",
+      "street": "Civil Lines Road",
+      "locality": "LIKIR B.O",
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": "194107"
+    }
+  },
+  {
+    "id": 175,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, CHIKTAN, KARGIL, LADAKH 194109",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Chiktan B.O",
+      "city": null,
+      "district": "KARGIL",
+      "state": "LADAKH",
+      "pin": "194109"
+    }
+  },
+  {
+    "id": 176,
+    "pattern": "lowercase_compact",
+    "raw": "flat 12, college road, kharoo, leh ladakh, ladakh 194201",
+    "expected": {
+      "house": "flat 12",
+      "street": "college road",
+      "locality": "KHAROO B.O",
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": "194201"
+    }
+  },
+  {
+    "id": 177,
+    "pattern": "no_pin_district_state",
+    "raw": "H.No 4-18, Hospital Street, opp. Clock Tower, Leh Ladakh, Ladakh",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "LEH LADAKH",
+      "state": "LADAKH",
+      "pin": null
+    }
+  },
+  {
+    "id": 178,
+    "pattern": "standard_full",
+    "raw": "Plot 42B, MG Road, Androth, Lakshadweep District, Lakshadweep 682551",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "MG Road",
+      "locality": "Androth S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682551"
+    }
+  },
+  {
+    "id": 179,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Door No 7, Market Lane, behind Panchayat Bhavan, Amini, Lakshadweep District, Lakshadweep - 682552",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Amini S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682552"
+    }
+  },
+  {
+    "id": 180,
+    "pattern": "mixed_case_no_commas",
+    "raw": "shop 3 CANAL BANK ROAD agathi Lakshadweep District LAKSHADWEEP 682553",
+    "expected": {
+      "house": "shop 3",
+      "street": "CANAL BANK ROAD",
+      "locality": "Agathi S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682553"
+    }
+  },
+  {
+    "id": 181,
+    "pattern": "pin_glued_to_district",
+    "raw": "B-104, Link Road, Bithra, Lakshadweep District682554",
+    "expected": {
+      "house": "B-104",
+      "street": "Link Road",
+      "locality": "Bithra B.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682554"
+    }
+  },
+  {
+    "id": 182,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "22/4A, Temple Street, Kavaratti, Lakshadweep District, PIN: 682555",
+    "expected": {
+      "house": "22/4A",
+      "street": "Temple Street",
+      "locality": "Kavaratti H.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682555"
+    }
+  },
+  {
+    "id": 183,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Unit 9, Main Bazar Road, beside Water Tank, Kadamat, Lakshadweep District, Lakshadweep 682556",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Kadamat S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682556"
+    }
+  },
+  {
+    "id": 184,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Civil Lines Road, Kalpeni, Lakshadweep PIN-682557",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Civil Lines Road",
+      "locality": "Kalpeni S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682557"
+    }
+  },
+  {
+    "id": 185,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, KILTAN, LAKSHADWEEP DISTRICT, LAKSHADWEEP 682558",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Kiltan S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682558"
+    }
+  },
+  {
+    "id": 186,
+    "pattern": "lowercase_compact",
+    "raw": "room 21, college road, minicoy, lakshadweep district, lakshadweep 682559",
+    "expected": {
+      "house": "room 21",
+      "street": "college road",
+      "locality": "Minicoy S.O",
+      "city": null,
+      "district": "LAKSHADWEEP DISTRICT",
+      "state": "LAKSHADWEEP",
+      "pin": "682559"
+    }
+  },
+  {
+    "id": 187,
+    "pattern": "no_pin_district_state",
+    "raw": "14/2, Hospital Street, behind Panchayat Bhavan, East Nimar, Madhya Pradesh",
+    "expected": {
+      "house": "14/2",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": null
+    }
+  },
+  {
+    "id": 188,
+    "pattern": "standard_full",
+    "raw": "Flat 12, MG Road, Sukva, East Nimar, Madhya Pradesh 450051",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road",
+      "locality": "Sukva B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450051"
+    }
+  },
+  {
+    "id": 189,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "H.No 4-18, Market Lane, opp. Bus Stand, Bhagwanpura, East Nimar, Madhya Pradesh - 450110",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Bhagwanpura B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450110"
+    }
+  },
+  {
+    "id": 190,
+    "pattern": "mixed_case_no_commas",
+    "raw": "plot 42b CANAL BANK ROAD gulgaon raiyat East Nimar MADHYA PRADESH 450112",
+    "expected": {
+      "house": "plot 42b",
+      "street": "CANAL BANK ROAD",
+      "locality": "Gulgaon Raiyat B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450112"
+    }
+  },
+  {
+    "id": 191,
+    "pattern": "pin_glued_to_district",
+    "raw": "Door No 7, Link Road, Gujarkhedi, East Nimar450114",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Link Road",
+      "locality": "Gujarkhedi B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450114"
+    }
+  },
+  {
+    "id": 192,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Shop 3, Temple Street, Barud, East Nimar, PIN: 450116",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Temple Street",
+      "locality": "Barud B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450116"
+    }
+  },
+  {
+    "id": 193,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "B-104, Main Bazar Road, opp. Clock Tower, Bhaganwa, East Nimar, Madhya Pradesh 450117",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Bhaganwa B.O",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450117"
+    }
+  },
+  {
+    "id": 194,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "22/4A, Civil Lines Road, Narmada Nagar, Madhya Pradesh PIN-450119",
+    "expected": {
+      "house": "22/4A",
+      "street": "Civil Lines Road",
+      "locality": "Narmada Nagar S.O (East Nimar)",
+      "city": null,
+      "district": "EAST NIMAR",
+      "state": "MADHYA PRADESH",
+      "pin": "450119"
+    }
+  },
+  {
+    "id": 195,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, BHATKHEDA, BURHANPUR, MADHYA PRADESH 450221",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Bhatkheda B.O",
+      "city": null,
+      "district": "BURHANPUR",
+      "state": "MADHYA PRADESH",
+      "pin": "450221"
+    }
+  },
+  {
+    "id": 196,
+    "pattern": "lowercase_compact",
+    "raw": "quarter 15, college road, biroda, burhanpur, madhya pradesh 450331",
+    "expected": {
+      "house": "quarter 15",
+      "street": "college road",
+      "locality": "Biroda B.O",
+      "city": null,
+      "district": "BURHANPUR",
+      "state": "MADHYA PRADESH",
+      "pin": "450331"
+    }
+  },
+  {
+    "id": 197,
+    "pattern": "no_pin_district_state",
+    "raw": "Block C-8, Hospital Street, opp. Bus Stand, Mumbai, Maharashtra",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": null
+    }
+  },
+  {
+    "id": 198,
+    "pattern": "standard_full",
+    "raw": "Room 21, MG Road, Kalbadevi, Mumbai, Maharashtra 400002",
+    "expected": {
+      "house": "Room 21",
+      "street": "MG Road",
+      "locality": "Kalbadevi H.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400002"
+    }
+  },
+  {
+    "id": 199,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "14/2, Market Lane, beside Water Tank, B.P.Lane, Mumbai, Maharashtra - 400003",
+    "expected": {
+      "house": "14/2",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "B.P.Lane S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400003"
+    }
+  },
+  {
+    "id": 200,
+    "pattern": "mixed_case_no_commas",
+    "raw": "flat 12 CANAL BANK ROAD girgaon Mumbai MAHARASHTRA 400004",
+    "expected": {
+      "house": "flat 12",
+      "street": "CANAL BANK ROAD",
+      "locality": "Girgaon S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400004"
+    }
+  },
+  {
+    "id": 201,
+    "pattern": "pin_glued_to_district",
+    "raw": "H.No 4-18, Link Road, Asvini, Mumbai400005",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Link Road",
+      "locality": "Asvini SO",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400005"
+    }
+  },
+  {
+    "id": 202,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Temple Street, Malabar Hill, Mumbai, PIN: 400006",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Malabar Hill S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400006"
+    }
+  },
+  {
+    "id": 203,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Door No 7, Main Bazar Road, behind Panchayat Bhavan, S V Marg, Mumbai, Maharashtr 400007",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "S V Marg S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400007"
+    }
+  },
+  {
+    "id": 204,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Shop 3, Civil Lines Road, Kamathipura, Maharashtra PIN-400008",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Civil Lines Road",
+      "locality": "Kamathipura S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400008"
+    }
+  },
+  {
+    "id": 205,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, PRINCESS DOCK, MUMBAI, MAHARASHTRA 400009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Princess Dock S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400009"
+    }
+  },
+  {
+    "id": 206,
+    "pattern": "lowercase_compact",
+    "raw": "22/4a, college road, mazgaon dock, mumbai, maharashtra 400010",
+    "expected": {
+      "house": "22/4a",
+      "street": "college road",
+      "locality": "Mazgaon Dock S.O",
+      "city": null,
+      "district": "MUMBAI",
+      "state": "MAHARASHTRA",
+      "pin": "400010"
+    }
+  },
+  {
+    "id": 207,
+    "pattern": "no_pin_district_state",
+    "raw": "Unit 9, Hospital Street, beside Water Tank, Imphal West, Manipur",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "IMPHAL WEST",
+      "state": "MANIPUR",
+      "pin": null
+    }
+  },
+  {
+    "id": 208,
+    "pattern": "standard_full",
+    "raw": "Quarter 15, MG Road, Karakhul, Kangpokpi, Manipur 795002",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "MG Road",
+      "locality": "Karakhul B.O",
+      "city": null,
+      "district": "KANGPOKPI",
+      "state": "MANIPUR",
+      "pin": "795002"
+    }
+  },
+  {
+    "id": 209,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Block C-8, Market Lane, opp. Clock Tower, Kunja, Imphal West, Manipur - 795003",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Kunja (P) B.O",
+      "city": null,
+      "district": "IMPHAL WEST",
+      "state": "MANIPUR",
+      "pin": "795003"
+    }
+  },
+  {
+    "id": 210,
+    "pattern": "mixed_case_no_commas",
+    "raw": "room 21 CANAL BANK ROAD lamboi khongnagkhong Imphal West MANIPUR 795004",
+    "expected": {
+      "house": "room 21",
+      "street": "CANAL BANK ROAD",
+      "locality": "Lamboi Khongnagkhong B.O",
+      "city": null,
+      "district": "IMPHAL WEST",
+      "state": "MANIPUR",
+      "pin": "795004"
+    }
+  },
+  {
+    "id": 211,
+    "pattern": "pin_glued_to_district",
+    "raw": "14/2, Link Road, Moirang Kampu, Imphal East795005",
+    "expected": {
+      "house": "14/2",
+      "street": "Link Road",
+      "locality": "Moirang Kampu B.O",
+      "city": null,
+      "district": "IMPHAL EAST",
+      "state": "MANIPUR",
+      "pin": "795005"
+    }
+  },
+  {
+    "id": 212,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Flat 12, Temple Street, Bungmual, Pherzawl, PIN: 795006",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Temple Street",
+      "locality": "Bungmual B.O",
+      "city": null,
+      "district": "PHERZAWL",
+      "state": "MANIPUR",
+      "pin": "795006"
+    }
+  },
+  {
+    "id": 213,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "H.No 4-18, Main Bazar Road, opp. Bus Stand, Thingba Khullen, Senapati, Manipur 795007",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Thingba Khullen B.O",
+      "city": null,
+      "district": "SENAPATI",
+      "state": "MANIPUR",
+      "pin": "795007"
+    }
+  },
+  {
+    "id": 214,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Civil Lines Road, Khongnangpheidekpi, Manipur PIN-795008",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Civil Lines Road",
+      "locality": "Khongnangpheidekpi B.O",
+      "city": null,
+      "district": "IMPHAL WEST",
+      "state": "MANIPUR",
+      "pin": "795008"
+    }
+  },
+  {
+    "id": 215,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, BITRARAKHONG, IMPHAL WEST, MANIPUR 795009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Bitrarakhong B.O",
+      "city": null,
+      "district": "IMPHAL WEST",
+      "state": "MANIPUR",
+      "pin": "795009"
+    }
+  },
+  {
+    "id": 216,
+    "pattern": "lowercase_compact",
+    "raw": "shop 3, college road, moirang purel, kangpokpi, manipur 795010",
+    "expected": {
+      "house": "shop 3",
+      "street": "college road",
+      "locality": "Moirang Purel B.O",
+      "city": null,
+      "district": "KANGPOKPI",
+      "state": "MANIPUR",
+      "pin": "795010"
+    }
+  },
+  {
+    "id": 217,
+    "pattern": "no_pin_district_state",
+    "raw": "B-104, Hospital Street, opp. Clock Tower, Ri Bhoi, Meghalaya",
+    "expected": {
+      "house": "B-104",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "RI BHOI",
+      "state": "MEGHALAYA",
+      "pin": null
+    }
+  },
+  {
+    "id": 218,
+    "pattern": "standard_full",
+    "raw": "22/4A, MG Road, Warmawsaw, Ri Bhoi, Meghalaya 781131",
+    "expected": {
+      "house": "22/4A",
+      "street": "MG Road",
+      "locality": "Warmawsaw B.O",
+      "city": null,
+      "district": "RI BHOI",
+      "state": "MEGHALAYA",
+      "pin": "781131"
+    }
+  },
+  {
+    "id": 219,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Unit 9, Market Lane, behind Panchayat Bhavan, Shillong., East Khasi Hills, Meghalaya - 793001",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Shillong G.P.O.",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793001"
+    }
+  },
+  {
+    "id": 220,
+    "pattern": "mixed_case_no_commas",
+    "raw": "quarter 15 CANAL BANK ROAD iewduh East Khasi Hills MEGHALAYA 793002",
+    "expected": {
+      "house": "quarter 15",
+      "street": "CANAL BANK ROAD",
+      "locality": "Iewduh S.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793002"
+    }
+  },
+  {
+    "id": 221,
+    "pattern": "pin_glued_to_district",
+    "raw": "Block C-8, Link Road, Laitumkhrah, East Khasi Hills793003",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Link Road",
+      "locality": "Laitumkhrah S.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793003"
+    }
+  },
+  {
+    "id": 222,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Room 21, Temple Street, Lawsohtun, East Khasi Hills, PIN: 793004",
+    "expected": {
+      "house": "Room 21",
+      "street": "Temple Street",
+      "locality": "Lawsohtun B.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793004"
+    }
+  },
+  {
+    "id": 223,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "14/2, Main Bazar Road, beside Water Tank, Upper Shillong, East Khasi Hills, Meghalaya 793005",
+    "expected": {
+      "house": "14/2",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Upper Shillong S.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793005"
+    }
+  },
+  {
+    "id": 224,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Flat 12, Civil Lines Road, Umkdait, Meghalaya PIN-793006",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Civil Lines Road",
+      "locality": "Umkdait B.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793006"
+    }
+  },
+  {
+    "id": 225,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, HAPPY VALLEY, EAST KHASI HILLS, MEGHALAYA 793007",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Happy Valley S.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793007"
+    }
+  },
+  {
+    "id": 226,
+    "pattern": "lowercase_compact",
+    "raw": "plot 42b, college road, mawroh, east khasi hills, meghalaya 793008",
+    "expected": {
+      "house": "plot 42b",
+      "street": "college road",
+      "locality": "Mawroh B.O",
+      "city": null,
+      "district": "EAST KHASI HILLS",
+      "state": "MEGHALAYA",
+      "pin": "793008"
+    }
+  },
+  {
+    "id": 227,
+    "pattern": "no_pin_district_state",
+    "raw": "Door No 7, Hospital Street, behind Panchayat Bhavan, Aizawl, Mizoram",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": null
+    }
+  },
+  {
+    "id": 228,
+    "pattern": "standard_full",
+    "raw": "Shop 3, MG Road, Mizoram University, Aizawl, Mizoram 796004",
+    "expected": {
+      "house": "Shop 3",
+      "street": "MG Road",
+      "locality": "Mizoram University S.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796004"
+    }
+  },
+  {
+    "id": 229,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "B-104, Market Lane, opp. Bus Stand, Thingdawlmelriat, Aizawl, Mizoram - 796005",
+    "expected": {
+      "house": "B-104",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Thingdawlmelriat B.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796005"
+    }
+  },
+  {
+    "id": 230,
+    "pattern": "mixed_case_no_commas",
+    "raw": "22/4a CANAL BANK ROAD new secretariat Aizawl MIZORAM 796006",
+    "expected": {
+      "house": "22/4a",
+      "street": "CANAL BANK ROAD",
+      "locality": "NEW SECRETARIAT",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796006"
+    }
+  },
+  {
+    "id": 231,
+    "pattern": "pin_glued_to_district",
+    "raw": "Unit 9, Link Road, Edenthar, Aizawl796007",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Link Road",
+      "locality": "Edenthar B.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796007"
+    }
+  },
+  {
+    "id": 232,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Temple Street, Armed Veng, Aizawl, PIN: 796008",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Temple Street",
+      "locality": "Armed Veng S.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796008"
+    }
+  },
+  {
+    "id": 233,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Block C-8, Main Bazar Road, opp. Clock Tower, Chawlhhmun, Aizawl, Mizoram 796009",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Chawlhhmun B.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796009"
+    }
+  },
+  {
+    "id": 234,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Room 21, Civil Lines Road, Ramhlun, Mizoram PIN-796012",
+    "expected": {
+      "house": "Room 21",
+      "street": "Civil Lines Road",
+      "locality": "Ramhlun S.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796012"
+    }
+  },
+  {
+    "id": 235,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, BAWNGKAWN, AIZAWL, MIZORAM 796014",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Bawngkawn S.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796014"
+    }
+  },
+  {
+    "id": 236,
+    "pattern": "lowercase_compact",
+    "raw": "flat 12, college road, muthi, aizawl, mizoram 796015",
+    "expected": {
+      "house": "flat 12",
+      "street": "college road",
+      "locality": "Muthi B.O",
+      "city": null,
+      "district": "AIZAWL",
+      "state": "MIZORAM",
+      "pin": "796015"
+    }
+  },
+  {
+    "id": 237,
+    "pattern": "no_pin_district_state",
+    "raw": "H.No 4-18, Hospital Street, opp. Bus Stand, Kohima, Nagaland",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "KOHIMA",
+      "state": "NAGALAND",
+      "pin": null
+    }
+  },
+  {
+    "id": 238,
+    "pattern": "standard_full",
+    "raw": "Plot 42B, MG Road, Chakhabama, Kohima, Nagaland 797003",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "MG Road",
+      "locality": "Chakhabama B.O",
+      "city": null,
+      "district": "KOHIMA",
+      "state": "NAGALAND",
+      "pin": "797003"
+    }
+  },
+  {
+    "id": 239,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Door No 7, Market Lane, beside Water Tank, Meriema, Kohima, Nagaland - 797004",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "Meriema B.O",
+      "city": null,
+      "district": "KOHIMA",
+      "state": "NAGALAND",
+      "pin": "797004"
+    }
+  },
+  {
+    "id": 240,
+    "pattern": "mixed_case_no_commas",
+    "raw": "shop 3 CANAL BANK ROAD kigwema Kohima NAGALAND 797006",
+    "expected": {
+      "house": "shop 3",
+      "street": "CANAL BANK ROAD",
+      "locality": "Kigwema B.O",
+      "city": null,
+      "district": "KOHIMA",
+      "state": "NAGALAND",
+      "pin": "797006"
+    }
+  },
+  {
+    "id": 241,
+    "pattern": "pin_glued_to_district",
+    "raw": "B-104, Link Road, Liowokha Old, Wokha797099",
+    "expected": {
+      "house": "B-104",
+      "street": "Link Road",
+      "locality": "Liowokha Old",
+      "city": null,
+      "district": "WOKHA",
+      "state": "NAGALAND",
+      "pin": "797099"
+    }
+  },
+  {
+    "id": 242,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "22/4A, Temple Street, N.Song, Peren, PIN: 797101",
+    "expected": {
+      "house": "22/4A",
+      "street": "Temple Street",
+      "locality": "N.Song B.O",
+      "city": null,
+      "district": "PEREN",
+      "state": "NAGALAND",
+      "pin": "797101"
+    }
+  },
+  {
+    "id": 243,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Unit 9, Main Bazar Road, behind Panchayat Bhavan, Nihekhu, Dimapur, Nagaland 797103",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Nihekhu B.O",
+      "city": null,
+      "district": "DIMAPUR",
+      "state": "NAGALAND",
+      "pin": "797103"
+    }
+  },
+  {
+    "id": 244,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Civil Lines Road, Phugwu, Nagaland PIN-797104",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Civil Lines Road",
+      "locality": "Phugwu B.O",
+      "city": null,
+      "district": "PHEK",
+      "state": "NAGALAND",
+      "pin": "797104"
+    }
+  },
+  {
+    "id": 245,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, PHEKERKRIEMA, KOHIMA, NAGALAND 797105",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Phekerkriema",
+      "city": null,
+      "district": "KOHIMA",
+      "state": "NAGALAND",
+      "pin": "797105"
+    }
+  },
+  {
+    "id": 246,
+    "pattern": "lowercase_compact",
+    "raw": "room 21, college road, jharnapani, dimapur, nagaland 797106",
+    "expected": {
+      "house": "room 21",
+      "street": "college road",
+      "locality": "Jharnapani B.O",
+      "city": null,
+      "district": "DIMAPUR",
+      "state": "NAGALAND",
+      "pin": "797106"
+    }
+  },
+  {
+    "id": 247,
+    "pattern": "no_pin_district_state",
+    "raw": "14/2, Hospital Street, beside Water Tank, Khordha, Odisha",
+    "expected": {
+      "house": "14/2",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": null
+    }
+  },
+  {
+    "id": 248,
+    "pattern": "standard_full",
+    "raw": "Flat 12, MG Road, Sisupalgarh, Khordha, Odisha 751002",
+    "expected": {
+      "house": "Flat 12",
+      "street": "MG Road",
+      "locality": "Sisupalgarh B.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751002"
+    }
+  },
+  {
+    "id": 249,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "H.No 4-18, Market Lane, opp. Clock Tower, Baramunda Colony, Khordha, Odisha - 751003",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Baramunda Colony S.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751003"
+    }
+  },
+  {
+    "id": 250,
+    "pattern": "mixed_case_no_commas",
+    "raw": "plot 42b CANAL BANK ROAD utkal university Khordha ODISHA 751004",
+    "expected": {
+      "house": "plot 42b",
+      "street": "CANAL BANK ROAD",
+      "locality": "Utkal University S.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751004"
+    }
+  },
+  {
+    "id": 251,
+    "pattern": "pin_glued_to_district",
+    "raw": "Door No 7, Link Road, Sainik School, Khordha751005",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Link Road",
+      "locality": "Sainik School S.O (Khorda)",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751005"
+    }
+  },
+  {
+    "id": 252,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Shop 3, Temple Street, Budheswari Colony, Khordha, PIN: 751006",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Temple Street",
+      "locality": "Budheswari Colony S.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751006"
+    }
+  },
+  {
+    "id": 253,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "B-104, Main Bazar Road, opp. Bus Stand, Saheed Nagar, Khordha, Odisha 751007",
+    "expected": {
+      "house": "B-104",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Saheed Nagar S.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751007"
+    }
+  },
+  {
+    "id": 254,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "22/4A, Civil Lines Road, Rajbhawan, Odisha PIN-751008",
+    "expected": {
+      "house": "22/4A",
+      "street": "Civil Lines Road",
+      "locality": "Rajbhawan S.O (Khorda)",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751008"
+    }
+  },
+  {
+    "id": 255,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, ASHOK NAGAR, KHORDHA, ODISHA 751009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Ashok Nagar S.O (Khorda)",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751009"
+    }
+  },
+  {
+    "id": 256,
+    "pattern": "lowercase_compact",
+    "raw": "quarter 15, college road, rasulgarh, khordha, odisha 751010",
+    "expected": {
+      "house": "quarter 15",
+      "street": "college road",
+      "locality": "Rasulgarh S.O",
+      "city": null,
+      "district": "KHORDHA",
+      "state": "ODISHA",
+      "pin": "751010"
+    }
+  },
+  {
+    "id": 257,
+    "pattern": "no_pin_district_state",
+    "raw": "Block C-8, Hospital Street, opp. Clock Tower, Pondicherry, Puducherry",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": null
+    }
+  },
+  {
+    "id": 258,
+    "pattern": "standard_full",
+    "raw": "Room 21, MG Road, Sri Aurobindo Ashram, Pondicherry, Puducherry 605002",
+    "expected": {
+      "house": "Room 21",
+      "street": "MG Road",
+      "locality": "Sri Aurobindo Ashram SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605002"
+    }
+  },
+  {
+    "id": 259,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "14/2, Market Lane, behind Panchayat Bhavan, Muthialpet, Pondicherry, Puducherry - 605003",
+    "expected": {
+      "house": "14/2",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Muthialpet SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605003"
+    }
+  },
+  {
+    "id": 260,
+    "pattern": "mixed_case_no_commas",
+    "raw": "flat 12 CANAL BANK ROAD mudaliarpet Pondicherry PUDUCHERRY 605004",
+    "expected": {
+      "house": "flat 12",
+      "street": "CANAL BANK ROAD",
+      "locality": "Mudaliarpet SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605004"
+    }
+  },
+  {
+    "id": 261,
+    "pattern": "pin_glued_to_district",
+    "raw": "H.No 4-18, Link Road, Nellithope, Pondicherry605005",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Link Road",
+      "locality": "Nellithope SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605005"
+    }
+  },
+  {
+    "id": 262,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Temple Street, Dhanvantri Nagar, Pondicherry, PIN: 605006",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Temple Street",
+      "locality": "Dhanvantri Nagar SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605006"
+    }
+  },
+  {
+    "id": 263,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Door No 7, Main Bazar Road, beside Water Tank, Nallavadu, Pondicherry, Puducherry 605007",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Main Bazar Road, beside Water Tank",
+      "locality": "Nallavadu BO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605007"
+    }
+  },
+  {
+    "id": 264,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Shop 3, Civil Lines Road, Lawspet, Puducherry PIN-605008",
+    "expected": {
+      "house": "Shop 3",
+      "street": "Civil Lines Road",
+      "locality": "Lawspet SO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605008"
+    }
+  },
+  {
+    "id": 265,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, MOUTTOUPALAYAM, PONDICHERRY, PUDUCHERRY 605009",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Mouttoupalayam BO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605009"
+    }
+  },
+  {
+    "id": 266,
+    "pattern": "lowercase_compact",
+    "raw": "22/4a, college road, olugarai, pondicherry, puducherry 605010",
+    "expected": {
+      "house": "22/4a",
+      "street": "college road",
+      "locality": "Olugarai BO",
+      "city": null,
+      "district": "PONDICHERRY",
+      "state": "PUDUCHERRY",
+      "pin": "605010"
+    }
+  },
+  {
+    "id": 267,
+    "pattern": "no_pin_district_state",
+    "raw": "Unit 9, Hospital Street, behind Panchayat Bhavan, Rupnagar, Punjab",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Hospital Street, behind Panchayat Bhavan",
+      "locality": null,
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": null
+    }
+  },
+  {
+    "id": 268,
+    "pattern": "standard_full",
+    "raw": "Quarter 15, MG Road, Bhamnara, Rupnagar, Punjab 140101",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "MG Road",
+      "locality": "Bhamnara BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140101"
+    }
+  },
+  {
+    "id": 269,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Block C-8, Market Lane, opp. Bus Stand, Samana Kalan, Rupnagar, Punjab - 140102",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Market Lane, opp. Bus Stand",
+      "locality": "Samana Kalan BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140102"
+    }
+  },
+  {
+    "id": 270,
+    "pattern": "mixed_case_no_commas",
+    "raw": "room 21 CANAL BANK ROAD allahpur S.A.S Nagar PUNJAB 140103",
+    "expected": {
+      "house": "room 21",
+      "street": "CANAL BANK ROAD",
+      "locality": "Allahpur BO",
+      "city": null,
+      "district": "S.A.S NAGAR",
+      "state": "PUNJAB",
+      "pin": "140103"
+    }
+  },
+  {
+    "id": 271,
+    "pattern": "pin_glued_to_district",
+    "raw": "14/2, Link Road, Purkhali, Rupnagar140108",
+    "expected": {
+      "house": "14/2",
+      "street": "Link Road",
+      "locality": "Purkhali BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140108"
+    }
+  },
+  {
+    "id": 272,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Flat 12, Temple Street, Kubaheri, S.A.S Nagar, PIN: 140109",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Temple Street",
+      "locality": "Kubaheri BO",
+      "city": null,
+      "district": "S.A.S NAGAR",
+      "state": "PUNJAB",
+      "pin": "140109"
+    }
+  },
+  {
+    "id": 273,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "H.No 4-18, Main Bazar Road, opp. Clock Tower, Hoshiarpur Taqipur, S.A.S Nagar, Panjab 140110",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Main Bazar Road, opp. Clock Tower",
+      "locality": "Hoshiarpur Taqipur BO",
+      "city": null,
+      "district": "S.A.S NAGAR",
+      "state": "PUNJAB",
+      "pin": "140110"
+    }
+  },
+  {
+    "id": 274,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Plot 42B, Civil Lines Road, Bazidpur, Punjab PIN-140111",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "Civil Lines Road",
+      "locality": "Bazidpur BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140111"
+    }
+  },
+  {
+    "id": 275,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, KATLAUR, RUPNAGAR, PUNJAB 140112",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Katlaur BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140112"
+    }
+  },
+  {
+    "id": 276,
+    "pattern": "lowercase_compact",
+    "raw": "shop 3, college road, lodhi majra, rupnagar, punjab 140113",
+    "expected": {
+      "house": "shop 3",
+      "street": "college road",
+      "locality": "Lodhi Majra BO",
+      "city": null,
+      "district": "RUPNAGAR",
+      "state": "PUNJAB",
+      "pin": "140113"
+    }
+  },
+  {
+    "id": 277,
+    "pattern": "no_pin_district_state",
+    "raw": "B-104, Hospital Street, opp. Bus Stand, Alwar, Rajasthan",
+    "expected": {
+      "house": "B-104",
+      "street": "Hospital Street, opp. Bus Stand",
+      "locality": null,
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": null
+    }
+  },
+  {
+    "id": 278,
+    "pattern": "standard_full",
+    "raw": "22/4A, MG Road, Sheetal, Alwar, Rajasthan 301018",
+    "expected": {
+      "house": "22/4A",
+      "street": "MG Road",
+      "locality": "Sheetal B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301018"
+    }
+  },
+  {
+    "id": 279,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Unit 9, Market Lane, beside Water Tank, Bhiwari Ind. Area. Alwar, Alwar, Rajasthan - 301019",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Market Lane, beside Water Tank",
+      "locality": "Bhiwari Ind. Area. Alwar S.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301019"
+    }
+  },
+  {
+    "id": 280,
+    "pattern": "mixed_case_no_commas",
+    "raw": "quarter 15 CANAL BANK ROAD dooghera Alwar RAJASTHAN 301020",
+    "expected": {
+      "house": "quarter 15",
+      "street": "CANAL BANK ROAD",
+      "locality": "Dooghera B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301020"
+    }
+  },
+  {
+    "id": 281,
+    "pattern": "pin_glued_to_district",
+    "raw": "Block C-8, Link Road, Deenar, Alwar301021",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Link Road",
+      "locality": "Deenar B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301021"
+    }
+  },
+  {
+    "id": 282,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Room 21, Temple Street, Bhandrol, Alwar, PIN: 301022",
+    "expected": {
+      "house": "Room 21",
+      "street": "Temple Street",
+      "locality": "Bhandrol B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301022"
+    }
+  },
+  {
+    "id": 283,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "14/2, Main Bazar Road, behind Panchayat Bhavan, Rata Khurd, Alwar, Rajastan 301023",
+    "expected": {
+      "house": "14/2",
+      "street": "Main Bazar Road, behind Panchayat Bhavan",
+      "locality": "Rata Khurd B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301023"
+    }
+  },
+  {
+    "id": 284,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Flat 12, Civil Lines Road, Basaijogian, Rajasthan PIN-301024",
+    "expected": {
+      "house": "Flat 12",
+      "street": "Civil Lines Road",
+      "locality": "Basaijogian B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301024"
+    }
+  },
+  {
+    "id": 285,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, RASGAON, ALWAR, RAJASTHAN 301025",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Rasgaon B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301025"
+    }
+  },
+  {
+    "id": 286,
+    "pattern": "lowercase_compact",
+    "raw": "plot 42b, college road, indpura, alwar, rajasthan 301026",
+    "expected": {
+      "house": "plot 42b",
+      "street": "college road",
+      "locality": "Indpura B.O",
+      "city": null,
+      "district": "ALWAR",
+      "state": "RAJASTHAN",
+      "pin": "301026"
+    }
+  },
+  {
+    "id": 287,
+    "pattern": "no_pin_district_state",
+    "raw": "Door No 7, Hospital Street, beside Water Tank, East District, Sikkim",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Hospital Street, beside Water Tank",
+      "locality": null,
+      "city": null,
+      "district": "EAST DISTRICT",
+      "state": "SIKKIM",
+      "pin": null
+    }
+  },
+  {
+    "id": 288,
+    "pattern": "standard_full",
+    "raw": "Shop 3, MG Road, Dhajey, East District, Sikkim 737102",
+    "expected": {
+      "house": "Shop 3",
+      "street": "MG Road",
+      "locality": "Dhajey BO",
+      "city": null,
+      "district": "EAST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737102"
+    }
+  },
+  {
+    "id": 289,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "B-104, Market Lane, opp. Clock Tower, Bhusuk, East District, Sikkim - 737103",
+    "expected": {
+      "house": "B-104",
+      "street": "Market Lane, opp. Clock Tower",
+      "locality": "Bhusuk BO",
+      "city": null,
+      "district": "EAST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737103"
+    }
+  },
+  {
+    "id": 290,
+    "pattern": "mixed_case_no_commas",
+    "raw": "22/4a CANAL BANK ROAD karthok Pakyong SIKKIM 737106",
+    "expected": {
+      "house": "22/4a",
+      "street": "CANAL BANK ROAD",
+      "locality": "Karthok BO",
+      "city": null,
+      "district": "PAKYONG",
+      "state": "SIKKIM",
+      "pin": "737106"
+    }
+  },
+  {
+    "id": 291,
+    "pattern": "pin_glued_to_district",
+    "raw": "Unit 9, Link Road, Lumlingthyang, East District737107",
+    "expected": {
+      "house": "Unit 9",
+      "street": "Link Road",
+      "locality": "Lumlingthyang BO",
+      "city": null,
+      "district": "EAST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737107"
+    }
+  },
+  {
+    "id": 292,
+    "pattern": "state_omitted_resolved_via_pin",
+    "raw": "Quarter 15, Temple Street, Arithang, West District, PIN: 737111",
+    "expected": {
+      "house": "Quarter 15",
+      "street": "Temple Street",
+      "locality": "Arithang BO",
+      "city": null,
+      "district": "WEST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737111"
+    }
+  },
+  {
+    "id": 293,
+    "pattern": "regional_latin_or_typo_state",
+    "raw": "Block C-8, Main Bazar Road, opp. Bus Stand, Khechuperi, West District, Sikkim 737113",
+    "expected": {
+      "house": "Block C-8",
+      "street": "Main Bazar Road, opp. Bus Stand",
+      "locality": "Khechuperi BO",
+      "city": null,
+      "district": "WEST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737113"
+    }
+  },
+  {
+    "id": 294,
+    "pattern": "district_omitted_resolved_via_pin",
+    "raw": "Room 21, Civil Lines Road, Sakyong-Pentong, Sikkim PIN-737116",
+    "expected": {
+      "house": "Room 21",
+      "street": "Civil Lines Road",
+      "locality": "Sakyong-Pentong",
+      "city": null,
+      "district": "NORTH DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737116"
+    }
+  },
+  {
+    "id": 295,
+    "pattern": "uppercase_pin_no_house",
+    "raw": "STATION ROAD, SHIPGYARE, NORTH DISTRICT, SIKKIM 737120",
+    "expected": {
+      "house": null,
+      "street": "STATION ROAD",
+      "locality": "Shipgyare BO",
+      "city": null,
+      "district": "NORTH DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737120"
+    }
+  },
+  {
+    "id": 296,
+    "pattern": "lowercase_compact",
+    "raw": "flat 12, college road, budang, west district, sikkim 737121",
+    "expected": {
+      "house": "flat 12",
+      "street": "college road",
+      "locality": "Budang BO",
+      "city": null,
+      "district": "WEST DISTRICT",
+      "state": "SIKKIM",
+      "pin": "737121"
+    }
+  },
+  {
+    "id": 297,
+    "pattern": "no_pin_district_state",
+    "raw": "H.No 4-18, Hospital Street, opp. Clock Tower, Chennai, Tamil Nadu",
+    "expected": {
+      "house": "H.No 4-18",
+      "street": "Hospital Street, opp. Clock Tower",
+      "locality": null,
+      "city": null,
+      "district": "CHENNAI",
+      "state": "TAMIL NADU",
+      "pin": null
+    }
+  },
+  {
+    "id": 298,
+    "pattern": "standard_full",
+    "raw": "Plot 42B, MG Road, Chintadripet, Chennai, Tamil Nadu 600002",
+    "expected": {
+      "house": "Plot 42B",
+      "street": "MG Road",
+      "locality": "Chintadripet",
+      "city": null,
+      "district": "CHENNAI",
+      "state": "TAMIL NADU",
+      "pin": "600002"
+    }
+  },
+  {
+    "id": 299,
+    "pattern": "landmark_with_near_opp_behind",
+    "raw": "Door No 7, Market Lane, behind Panchayat Bhavan, Park Town, Chennai, Tamil Nadu - 600003",
+    "expected": {
+      "house": "Door No 7",
+      "street": "Market Lane, behind Panchayat Bhavan",
+      "locality": "Park Town H.O",
+      "city": null,
+      "district": "CHENNAI",
+      "state": "TAMIL NADU",
+      "pin": "600003"
+    }
+  },
+  {
+    "id": 300,
+    "pattern": "mixed_case_no_commas",
+    "raw": "shop 3 CANAL BANK ROAD mandaveli Chennai TAMIL NADU 600004",
+    "expected": {
+      "house": "shop 3",
+      "street": "CANAL BANK ROAD",
+      "locality": "Mandaveli S.O",
+      "city": null,
+      "district": "CHENNAI",
+      "state": "TAMIL NADU",
+      "pin": "600004"
+    }
+  }
+]
