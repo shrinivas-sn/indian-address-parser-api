@@ -1,0 +1,45 @@
+{
+  "manifest_version": 1,
+  "slug": "indian-address-parser",
+  "name": "Indian Address Parser API",
+  "one_liner": "Free, keyless REST API for parsing free-text Indian postal addresses and validating PIN codes, districts, states, and delivery status.",
+  "category": "Geocoding",
+  "repo": null,
+  "source": {
+    "name": "India Post All India Pincode Directory (data.gov.in)",
+    "url": "https://data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "license": "Government Open Data License - India (GODL)"
+  },
+  "not_provided": [
+    "Geocoding or latitude/longitude coordinates",
+    "Live doorstep delivery confirmation beyond Post Office branch delivery status",
+    "Personal data storage or request-body logging"
+  ],
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5-json",
+    "frontend": "react18-vite5",
+    "storage": "committed-gazetteer-json"
+  },
+  "deploy": {
+    "portal_url": "https://indian-address-parser-api.vercel.app",
+    "api_base_url": "https://indian-address-parser-api.vercel.app",
+    "health_path": "/health",
+    "warmup_path": "/v1/pincode/560001"
+  },
+  "routes": [
+    { "path": "/", "base": "portal", "kind": "page" },
+    { "path": "/docs", "base": "portal", "kind": "page" },
+    { "path": "/playground", "base": "portal", "kind": "page" },
+    { "path": "/guides", "base": "portal", "kind": "page" },
+    { "path": "/status", "base": "portal", "kind": "page" },
+    { "path": "/about", "base": "portal", "kind": "page" },
+    { "path": "/v1/parse", "base": "api", "kind": "api" },
+    { "path": "/v1/pincode/560001", "base": "api", "kind": "api" },
+    { "path": "/health", "base": "api", "kind": "api" }
+  ],
+  "submission": {
+    "terms": ["indian address parser api", "india pincode validator api", "india postal address parser"],
+    "targets": []
+  }
+}
