@@ -42,6 +42,20 @@
   ],
   "submission": {
     "terms": ["indian address parser api", "india pincode validator api", "india postal address parser"],
-    "targets": []
+    "targets": [
+      {
+        "repo": "public-apis/public-apis",
+        "pr": null,
+        "row": {
+          "title": "Indian Address Parser",
+          "url": "https://indian-address-parser-api.vercel.app/docs",
+          "description": "Parse free-text Indian addresses and validate PINs, districts, and states",
+          "category": "Geocoding",
+          "auth": "No",
+          "https": "Yes",
+          "cors": "Yes"
+        }
+      }
+    ]
   }
 }
