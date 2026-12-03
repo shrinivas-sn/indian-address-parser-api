@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 20
     env:
       DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+      INGEST_RELAY_SECRET: ${{ secrets.INGEST_RELAY_SECRET }}
+      DATA_GOV_RELAY_URL: ${{ vars.DATA_GOV_RELAY_URL || (secrets.INGEST_RELAY_SECRET != '' && 'https://india-air-quality-api.vercel.app/api/data-gov' || '') }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5

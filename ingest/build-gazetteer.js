@@ -33,11 +33,11 @@ function sha256(buf) {
   return crypto.createHash("sha256").update(buf).digest("hex");
 }
 
-async function fetchJsonWithRetry(url, fetchImpl = fetch, retries = 8) {
+async function fetchJsonWithRetry(url, fetchImpl = fetch, retries = 8, headers = undefined) {
   let lastErr;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const res = await fetchImpl(url, { signal: AbortSignal.timeout(30000) });
+      const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(30000) });
       if (!res.ok) {
         const retryAfter = Number(res.headers?.get?.("retry-after") || 0);
         const err = new Error(`HTTP ${res.status} from data.gov.in`);
@@ -61,7 +61,7 @@ function readExistingUpdatedDate() {
   const notesPath = path.join(docsDir, "DATA-NOTES.md");
   if (!fs.existsSync(notesPath)) return null;
   const content = fs.readFileSync(notesPath, "utf8");
-  const match = content.match(/updated_date:\s*`([^`]+)`/);
+  const match = content.match(/updated_date\*{0,2}:\*{0,2}\s*`([^`]+)`/);
   return match ? match[1] : null;
 }
 
@@ -157,9 +157,20 @@ export async function runIngest({ ifChanged = false } = {}) {
   if (!apiKey) {
     throw new Error("DATA_GOV_API_KEY environment variable is required");
   }
+  const relayUrl = (process.env.DATA_GOV_RELAY_URL || "").trim();
+  const relaySecret = (process.env.INGEST_RELAY_SECRET || "").trim();
+  const relayHeaders = relayUrl
+    ? {
+        "x-data-gov-api-key": apiKey,
+        ...(relaySecret ? { authorization: `Bearer ${relaySecret}` } : {}),
+      }
+    : undefined;
+  const pageUrl = (limit, offset) =>
+    relayUrl
+      ? `${relayUrl}?resource=${RESOURCE_ID}&offset=${offset}&limit=${limit}`
+      : `${BASE_URL}?api-key=${encodeURIComponent(apiKey)}&format=json&limit=${limit}&offset=${offset}`;
 
-  const probeUrl = `${BASE_URL}?api-key=${encodeURIComponent(apiKey)}&format=json&limit=1&offset=0`;
-  const probe = await fetchJsonWithRetry(probeUrl);
+  const probe = await fetchJsonWithRetry(pageUrl(1, 0), fetch, 8, relayHeaders);
   const total = Number(probe.total || 0);
   const updatedDate = String(probe.updated_date || "").trim();
 
@@ -184,8 +195,7 @@ export async function runIngest({ ifChanged = false } = {}) {
     while (cursor < offsets.length) {
       const idx = cursor++;
       const off = offsets[idx];
-      const url = `${BASE_URL}?api-key=${encodeURIComponent(apiKey)}&format=json&limit=${PAGE_SIZE}&offset=${off}`;
-      const json = await fetchJsonWithRetry(url);
+      const json = await fetchJsonWithRetry(pageUrl(PAGE_SIZE, off), fetch, 8, relayHeaders);
       const batch = Array.isArray(json.records) ? json.records : [];
       for (let i = 0; i < batch.length; i++) {
         allRecords[off + i] = batch[i];
