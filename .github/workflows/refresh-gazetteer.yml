@@ -1,0 +1,49 @@
+name: Refresh PIN Gazetteer (Monthly)
+
+on:
+  schedule:
+    - cron: '41 5 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-gazetteer
+  cancel-in-progress: true
+
+jobs:
+  check-and-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Rebuild gazetteer if upstream updated_date changed
+        run: node ingest/build-gazetteer.js --if-changed
+
+      - name: Open PR when gazetteer changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No gazetteer changes to open PR for."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="chore/gazetteer-${GITHUB_RUN_NUMBER}"
+          git checkout -b "$BRANCH"
+          git add data/ DOCS/DATA-NOTES.md
+          git commit -m "chore(data): monthly PIN gazetteer refresh"
+          git push -u origin "$BRANCH"
+          gh pr create --title "chore(data): monthly PIN gazetteer refresh" --body "Automated monthly check detected a new updated_date on data.gov.in resource 5c2f62fe-5afa-4119-a499-fec9d604d5bd."

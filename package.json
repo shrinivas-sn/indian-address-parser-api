@@ -1,0 +1,22 @@
+{
+  "name": "indian-address-parser-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, keyless Indian address parser and PIN/district/state validator API backed by the official India Post All India Pincode Directory.",
+  "scripts": {
+    "start": "node backend/src/index.js",
+    "ingest": "node ingest/build-gazetteer.js",
+    "accuracy": "node scripts/measure-accuracy.js",
+    "test": "node --test \"test/**/*.test.js\" \"backend/test/**/*.test.js\"",
+    "test:frontend": "npm --prefix frontend test",
+    "build": "cd frontend && npm ci --no-audit --no-fund && npm run build",
+    "verify": "npm test && npm run accuracy && npm run test:frontend && npm run build && npm --prefix frontend run test:build && npm --prefix frontend run verify:seo"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.0.1",
+    "express-rate-limit": "^7.5.0"
+  }
+}
