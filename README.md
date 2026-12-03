@@ -2,7 +2,7 @@
 
 Free, keyless REST API for parsing free-text Indian postal addresses and validating PIN codes, districts, states, and Post Office delivery status against the official India Post All India Pincode Directory (`data.gov.in` GODL resource `5c2f62fe-5afa-4119-a499-fec9d604d5bd`).
 
-Status: scaffolded (Task 3.1)
+Status: prod-audit-passed (awaiting owner deploy)
 
 ## Endpoints
 
