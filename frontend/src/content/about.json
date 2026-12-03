@@ -1,0 +1,12 @@
+{
+  "summary": "Why the Indian Address Parser API exists: free PIN validation and address parsing backed by India Post data, who built it, and benchmark methodology.",
+  "problem": "E-commerce checkouts, logistics forms, and CRM imports receive messy free-text Indian postal addresses where city and PIN are glued together, state spellings vary, or the PIN contradicts the stated district and delivery status. Existing hosted tools are paid or require API keys.",
+  "whyBuilt": "I built this API so developers can parse Indian addresses into structured postal fields and validate PIN/district/state consistency without keys or fees, with field-level accuracy measured and published openly across 300 non-PII labelled test addresses and zero logging of request bodies.",
+  "audiences": [
+    "Indian e-commerce and cash-on-delivery checkout engineers",
+    "Courier, fulfillment, and address-hygiene pipeline builders",
+    "CRM and ERP data-import developers cleaning legacy address columns"
+  ],
+  "howMade": "A monthly ingest builds a compact India Post gazetteer from data.gov.in GODL resource 5c2f62fe-5afa-4119-a499-fec9d604d5bd covering 19,586 unique 6-digit PINs across 165,627 post offices. Requests parse PIN tokens, match gazetteer states/districts (exact and edit distance <= 2), match PIN post-office stems for locality, and split leading house and street segments.",
+  "updated": "2026-12-03"
+}

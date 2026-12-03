@@ -19,3 +19,9 @@ Privacy note: The API never logs request bodies or input address strings.
 
 - Code: MIT (`LICENSE`)
 - Reference Data: India Post "All India Pincode Directory till last month" via [data.gov.in](https://data.gov.in/resource/all-india-pincode-directory-till-last-month) under Government Open Data License – India (GODL).
+
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://indian-address-parser-api.vercel.app/about).
+<!-- identity:end -->

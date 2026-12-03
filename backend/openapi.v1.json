@@ -1,0 +1,186 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Indian Address Parser API",
+    "version": "1.0.0",
+    "description": "Free, keyless REST API for parsing unstructured Indian postal addresses and validating PIN codes, districts, states, and delivery availability against the official India Post All India Pincode Directory.",
+    "license": {
+      "name": "GODL (data) / MIT (code)",
+      "url": "https://data.gov.in/government-open-data-license-india"
+    },
+    "contact": {
+      "name": "Shrinivas Nemagoudar",
+      "url": "https://indian-address-parser-api.vercel.app/about#contact",
+      "email": "contact@shrinivasn.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://indian-address-parser-api.vercel.app"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service metadata and gazetteer coverage",
+        "responses": {
+          "200": {
+            "description": "JSON metadata with unique PIN count and source row count"
+          }
+        }
+      }
+    },
+    "/v1/parse": {
+      "get": {
+        "summary": "Parse one Indian postal address via query string",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured fields, confidence scores, and issues"
+          },
+          "400": {
+            "description": "Missing or oversized query (>300 chars)"
+          }
+        }
+      },
+      "post": {
+        "summary": "Parse one Indian postal address via JSON body",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured fields, confidence scores, and issues"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/v1/parse/batch": {
+      "post": {
+        "summary": "Parse up to 100 addresses in one request (<= 64 KB body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "addresses": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  }
+                },
+                "required": [
+                  "addresses"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Array of parsed address results"
+          },
+          "400": {
+            "description": "Batch limit > 100 exceeded"
+          },
+          "413": {
+            "description": "JSON body > 64 KB"
+          }
+        }
+      }
+    },
+    "/v1/validate": {
+      "post": {
+        "summary": "Validate PIN, district, state consistency and delivery availability",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pin": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{5}$"
+                  },
+                  "district": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validation flags and correction suggestions"
+          }
+        }
+      }
+    },
+    "/v1/pincode/{pin}": {
+      "get": {
+        "summary": "Support lookup returning state, districts, and post offices for a PIN",
+        "parameters": [
+          {
+            "name": "pin",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{5}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PIN metadata and post office list"
+          },
+          "400": {
+            "description": "Invalid PIN format"
+          },
+          "404": {
+            "description": "PIN not found"
+          }
+        }
+      }
+    }
+  }
+}
