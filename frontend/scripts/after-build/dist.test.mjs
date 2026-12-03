@@ -19,6 +19,7 @@ test('dist contains prerendered pages and 404.html with filled #root and noindex
     'about/index.html',
     'guides/measured-parser-accuracy-benchmark/index.html',
     'guides/validating-pin-district-state-and-batch-checkout/index.html',
+    'guides/looking-up-india-post-delivery-offices-by-pin/index.html',
     '404.html',
   ];
 

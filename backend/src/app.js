@@ -83,6 +83,7 @@ export function createApp(options = {}) {
       data,
       meta: {
         ...extraMeta,
+        latest_fetched_at: gaz.places.meta.fetched_at || "2026-12-03T06:05:52.190Z",
         source: SOURCE_NAME,
         source_url: SOURCE_URL,
         privacy: PRIVACY_NOTE,
@@ -225,10 +226,20 @@ export function createApp(options = {}) {
     }
   });
 
-  v1.post("/validate", (req, res, next) => {
+  v1.get("/parse/batch", (_req, res) => {
+    res.status(405).json({
+      success: false,
+      error: {
+        code: "METHOD_NOT_ALLOWED",
+        message: 'Use POST /v1/parse/batch with JSON { "addresses": [...] }.',
+      },
+    });
+  });
+
+  function runValidation(rawInput, res, next) {
     try {
       res.setHeader("Cache-Control", "no-store");
-      const { pin, district, state } = req.body || {};
+      const { pin, district, state } = rawInput || {};
       if (!pin && !district && !state) {
         throw new ApiError(
           400,
@@ -249,7 +260,10 @@ export function createApp(options = {}) {
     } catch (err) {
       next(err);
     }
-  });
+  }
+
+  v1.get("/validate", (req, res, next) => runValidation(req.query, res, next));
+  v1.post("/validate", (req, res, next) => runValidation(req.body, res, next));
 
   v1.get("/pincode/:pin", (req, res, next) => {
     try {

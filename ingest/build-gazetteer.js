@@ -140,6 +140,7 @@ export function buildGazetteerFromRecords(records, meta = {}) {
       meta: {
         resource_id: RESOURCE_ID,
         updated_date: meta.updated_date || null,
+        fetched_at: new Date().toISOString(),
         total_rows: keptRows,
         skipped_invalid_pin: skippedInvalidPin,
         unique_pins: Object.keys(pincodes).length,

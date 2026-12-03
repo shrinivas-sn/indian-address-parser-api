@@ -87,4 +87,31 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    id: 'looking-up-india-post-delivery-offices-by-pin',
+    title: 'Looking Up Delivery Post Offices and Districts by 6-Digit PIN',
+    seoTitle: 'PIN Post Office Lookup Guide — Indian Address Parser API',
+    summary:
+      'Retrieve state, districts, and branch delivery status from 19,586 unique Indian PINs with GET /v1/pincode/:pin.',
+    date: '2026-12-03',
+    readTime: '3 min read',
+    sections: [
+      {
+        heading: 'Checking branch delivery capability',
+        paragraphs: [
+          'Call GET /v1/pincode/:pin to inspect all post offices linked to a 6-digit PIN along with office type (BO, SO, HO) and whether the PIN supports mail delivery.',
+          'Remember that this API offers only branch delivery metadata from the India Post directory and does not confirm live doorstep delivery or provide latitude/longitude coordinates.',
+        ],
+        code: `curl -s "https://indian-address-parser-api.vercel.app/v1/pincode/560001"`,
+      },
+      {
+        heading: 'Handling multi-district PIN codes cleanly',
+        paragraphs: [
+          'Some Indian PIN codes span adjacent district boundaries (for instance PIN 504273 maps to both KUMURAM BHEEM ASIFABAD and MANCHERIAL in TELANGANA).',
+          'Both /v1/pincode/:pin and /v1/validate evaluate against the full districts[] array so boundary addresses do not trigger false mismatch alerts.',
+        ],
+        code: `curl -s "https://indian-address-parser-api.vercel.app/v1/validate?pin=504273&district=Kumuram%20Bheem%20Asifabad&state=Telangana"`,
+      },
+    ],
+  },
 ];

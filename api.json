@@ -34,7 +34,9 @@
     { "path": "/guides", "base": "portal", "kind": "page" },
     { "path": "/status", "base": "portal", "kind": "page" },
     { "path": "/about", "base": "portal", "kind": "page" },
-    { "path": "/v1/parse", "base": "api", "kind": "api" },
+    { "path": "/v1/parse?q=Flat%2012%2C%20MG%20Road%2C%20Bengaluru%20560001", "base": "api", "kind": "api" },
+    { "path": "/v1/parse/batch", "base": "api", "kind": "api", "status": 405 },
+    { "path": "/v1/validate?pin=504273&district=Kumuram%20Bheem%20Asifabad&state=Telangana", "base": "api", "kind": "api" },
     { "path": "/v1/pincode/560001", "base": "api", "kind": "api" },
     { "path": "/health", "base": "api", "kind": "api" }
   ],
