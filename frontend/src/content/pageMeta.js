@@ -1,8 +1,8 @@
 export const PAGE_META = {
   '/': {
-    title: 'Indian Address Parser API — India Post PIN & Field Parser',
+    title: 'Free Pincode API India — India Post PIN Lookup, No Key',
     description:
-      'Free, keyless REST API for parsing Indian postal addresses and validating PINs, districts, states, and delivery status against 165,627 India Post records.',
+      'Free, keyless pincode API for India: look up India Post offices by PIN, validate PIN, district and state, and parse full addresses. JSON.',
   },
   '/docs': {
     title: 'API Docs — Indian Address Parser API',

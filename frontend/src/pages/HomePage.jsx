@@ -48,7 +48,7 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="hero card">
-        <h1>Indian Address Parser API</h1>
+        <h1>Free India Pincode API and Address Parser</h1>
         <p className="hero-lead">
           Free, keyless REST API for parsing unstructured Indian postal addresses into house, street, locality, city, district, state, and PIN fields, and validating delivery availability against {snapshot.meta.total_rows.toLocaleString('en-US')} India Post records.
         </p>
