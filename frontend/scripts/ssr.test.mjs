@@ -13,7 +13,7 @@ import { GUIDES } from '../src/content/guidesData.js';
 import { DEFAULT_SITE_URL } from '../src/content/site.js';
 
 const frontendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const routes = ['/', '/docs', '/playground', '/guides', `/guides/${GUIDES[0].id}`, '/status', '/about'];
+const routes = ['/', '/pincode-lookup', '/docs', '/playground', '/guides', `/guides/${GUIDES[0].id}`, '/status', '/about'];
 
 test('SSR renders every primary route cleanly with one h1 and privacy note', async () => {
   const vite = await createServer({
@@ -37,6 +37,9 @@ test('SSR renders every primary route cleanly with one h1 and privacy note', asy
       const h1s = html.match(/<h1\b/g) || [];
       assert.equal(h1s.length, 1, `Expected single <h1> on ${route}, got ${h1s.length}`);
       assert.ok(html.includes('never logged'), `Privacy notice missing on ${route}`);
+      if (route === '/pincode-lookup') {
+        assert.ok(html.includes('Pincode lookup: post offices for any Indian PIN'), '/pincode-lookup missing H1');
+      }
     }
     const { default: ErrorBoundary } = await vite.ssrLoadModule('/src/components/ErrorBoundary.jsx');
     const ebHtml = renderToString(

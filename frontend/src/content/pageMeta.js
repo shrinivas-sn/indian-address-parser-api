@@ -9,6 +9,11 @@ export const PAGE_META = {
     description:
       'Endpoints, field schemas, batch limits, privacy guarantees, and error codes for parsing and validating Indian postal addresses.',
   },
+  '/pincode-lookup': {
+    title: 'Pincode Lookup — India Post Office Details by PIN',
+    description:
+      'Enter any Indian PIN code to see every India Post office for it, with type, delivery status, district and state. Free, no sign-up.',
+  },
   '/playground': {
     title: 'Playground — Indian Address Parser API',
     description:

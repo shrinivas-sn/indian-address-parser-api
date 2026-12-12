@@ -53,6 +53,33 @@ const payload = {
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, JSON.stringify(payload, null, 2), 'utf8');
+
+const lookupExamples = ['560001', '110001', '400001', '600001', '700001', '500001'].map((pin) => {
+  const entry = gaz.pincodes[pin];
+  const deliverable = entry.offices.some((o) => String(o.delivery || '').toLowerCase() === 'delivery');
+  return {
+    pin,
+    state: entry.state,
+    districts: entry.districts,
+    deliverable,
+    offices: entry.offices,
+  };
+});
+
+fs.writeFileSync(
+  path.join(frontendDir, 'src', 'generated', 'pincode-lookup.json'),
+  JSON.stringify(
+    {
+      meta: gaz.places.meta,
+      example: lookupExamples[0],
+      presets: lookupExamples,
+    },
+    null,
+    2,
+  ),
+  'utf8',
+);
+
 console.log(
   `[snapshot] Wrote ${gaz.places.meta.unique_pins} PINs, PIN accuracy ${accuracy.summary.pin.pct}%`
 );

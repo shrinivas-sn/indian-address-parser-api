@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import DocsPage from './pages/DocsPage';
+import PincodeLookupPage from './pages/PincodeLookupPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
 import GuideDetailPage from './pages/GuideDetailPage';
@@ -18,6 +19,7 @@ export function AppContent() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/docs" element={<DocsPage />} />
+          <Route path="/pincode-lookup" element={<PincodeLookupPage />} />
           <Route path="/playground" element={<PlaygroundPage />} />
           <Route path="/guides" element={<GuidesIndexPage />} />
           <Route path="/guides/:slug" element={<GuideDetailPage />} />
