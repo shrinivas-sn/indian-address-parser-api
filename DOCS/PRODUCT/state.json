@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "size": "small",
+  "size_reason": "escalated from tiny: 78 files (max 3)",
+  "profiles": [
+    "base"
+  ],
+  "skips": {},
+  "na": {},
+  "locks": {},
+  "approvals": {
+    "plan": null,
+    "design": null,
+    "result": null
+  },
+  "job": {
+    "kind": "change",
+    "reason": "fix the slow start in address-parser and petroleum ... go aehad and reduce my vercel usage",
+    "start": "0595030796fdf6bd152c52817d5440d5753b19c3",
+    "at": "2026-12-25T18:36:47.310Z",
+    "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+  },
+  "tiny": {
+    "at": "2026-12-25T18:36:43.475Z",
+    "start": "0595030796fdf6bd152c52817d5440d5753b19c3",
+    "kind": "change",
+    "commands": {
+      "test": "npm test",
+      "build": null
+    },
+    "baseline": {
+      "test": {
+        "exit": 0,
+        "fail": []
+      },
+      "build": null
+    },
+    "done": null,
+    "escalated": {
+      "at": "2026-12-25T18:39:48.989Z",
+      "why": "78 files (max 3)"
+    }
+  },
+  "tiny_commands": {
+    "test": "npm test",
+    "build": null
+  }
+}
