@@ -105,19 +105,22 @@ let cached = null;
 export function getGazetteer() {
   if (cached) return cached;
 
-  const singlePath = path.join(dataDir, "pincodes.json");
-  let pincodes = {};
-  if (fs.existsSync(singlePath)) {
-    pincodes = JSON.parse(fs.readFileSync(singlePath, "utf8"));
-  } else {
-    const shardDir = path.join(dataDir, "pincodes");
-    if (!fs.existsSync(shardDir)) {
-      throw new Error("Gazetteer data missing: run `npm run ingest` first");
-    }
-    for (const file of fs.readdirSync(shardDir).filter((f) => f.endsWith(".json"))) {
-      Object.assign(pincodes, JSON.parse(fs.readFileSync(path.join(shardDir, file), "utf8")));
-    }
+  const shardDir = path.join(dataDir, "pincodes");
+  if (!fs.existsSync(shardDir)) {
+    throw new Error("Gazetteer data missing: run `npm run ingest` first");
   }
+  // One file per first two PIN digits, read on first use: parsing all of them cost
+  // most of the cold start, and a request only needs the PINs it names.
+  const shards = new Map();
+  const pincode = (pin) => {
+    const prefix = String(pin).slice(0, 2);
+    if (!/^[1-9][0-9]$/.test(prefix)) return null;
+    if (!shards.has(prefix)) {
+      const file = path.join(shardDir, `${prefix}.json`);
+      shards.set(prefix, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
+    }
+    return shards.get(prefix)[pin] ?? null;
+  };
 
   const places = JSON.parse(fs.readFileSync(path.join(dataDir, "places.json"), "utf8"));
   const stateNames = Object.keys(places.states)
@@ -128,7 +131,7 @@ export function getGazetteer() {
     .sort((a, b) => b.split(" ").length - a.split(" ").length || b.length - a.length);
 
   cached = {
-    pincodes,
+    pincode,
     places,
     stateNames,
     districtNames,

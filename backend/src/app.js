@@ -271,7 +271,7 @@ export function createApp(options = {}) {
       if (!/^[1-9][0-9]{5}$/.test(pin)) {
         throw new ApiError(400, "INVALID_PIN", "PIN code must be 6 digits starting with 1-9.");
       }
-      const entry = gaz.pincodes[pin];
+      const entry = gaz.pincode(pin);
       if (!entry) {
         throw new ApiError(404, "NOT_FOUND", `PIN code '${pin}' not found in India Post directory.`);
       }

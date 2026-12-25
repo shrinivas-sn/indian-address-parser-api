@@ -20,7 +20,7 @@ function normalizeDistrictInput(district) {
 export function validateAddress({ pin, district, state } = {}) {
   const gaz = getGazetteer();
   const cleanPin = String(pin ?? "").trim();
-  const pinEntry = /^[1-9][0-9]{5}$/.test(cleanPin) ? gaz.pincodes[cleanPin] || null : null;
+  const pinEntry = /^[1-9][0-9]{5}$/.test(cleanPin) ? gaz.pincode(cleanPin) : null;
 
   const givenState = normalizeStateInput(state);
   const givenDistrict = normalizeDistrictInput(district);
@@ -30,7 +30,7 @@ export function validateAddress({ pin, district, state } = {}) {
     if (givenDistrict && givenState) {
       const distPins = gaz.places.districts[normalizeToken(givenDistrict)] || [];
       for (const candidatePin of distPins) {
-        const entry = gaz.pincodes[candidatePin];
+        const entry = gaz.pincode(candidatePin);
         if (entry && entry.state === givenState) {
           suggestions.push({
             pin: candidatePin,
@@ -44,7 +44,7 @@ export function validateAddress({ pin, district, state } = {}) {
     } else if (givenDistrict) {
       const distPins = gaz.places.districts[normalizeToken(givenDistrict)] || [];
       for (const candidatePin of distPins.slice(0, 5)) {
-        const entry = gaz.pincodes[candidatePin];
+        const entry = gaz.pincode(candidatePin);
         if (entry) {
           suggestions.push({
             pin: candidatePin,
@@ -85,7 +85,7 @@ export function validateAddress({ pin, district, state } = {}) {
     if (givenDistrict) {
       const altPins = gaz.places.districts[normalizeToken(givenDistrict)] || [];
       for (const candidatePin of altPins) {
-        const entry = gaz.pincodes[candidatePin];
+        const entry = gaz.pincode(candidatePin);
         if (entry && (!givenState || entry.state === givenState)) {
           suggestions.push({
             pin: candidatePin,

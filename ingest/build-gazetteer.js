@@ -6,7 +6,6 @@ import "dotenv/config";
 
 export const RESOURCE_ID = "5c2f62fe-5afa-4119-a499-fec9d604d5bd";
 export const BASE_URL = `https://api.data.gov.in/resource/${RESOURCE_ID}`;
-export const MAX_SINGLE_BYTES = 15 * 1024 * 1024;
 const PAGE_SIZE = 1000;
 const CONCURRENCY = 2;
 const PACE_MS = 300;
@@ -220,36 +219,25 @@ export async function runIngest({ ifChanged = false } = {}) {
 
   const singlePath = path.join(dataDir, "pincodes.json");
   const shardDir = path.join(dataDir, "pincodes");
-  const pincodesBuf = Buffer.from(JSON.stringify(pincodes), "utf8");
   const writtenFiles = [];
 
-  if (pincodesBuf.length <= MAX_SINGLE_BYTES) {
-    if (fs.existsSync(shardDir)) fs.rmSync(shardDir, { recursive: true, force: true });
-    fs.writeFileSync(singlePath, pincodesBuf);
+  if (fs.existsSync(singlePath)) fs.unlinkSync(singlePath);
+  fs.rmSync(shardDir, { recursive: true, force: true });
+  fs.mkdirSync(shardDir, { recursive: true });
+  const shards = {};
+  for (const [pin, entry] of Object.entries(pincodes)) {
+    const prefix = pin.slice(0, 2);
+    if (!shards[prefix]) shards[prefix] = {};
+    shards[prefix][pin] = entry;
+  }
+  for (const prefix of Object.keys(shards).sort()) {
+    const buf = Buffer.from(JSON.stringify(shards[prefix]), "utf8");
+    fs.writeFileSync(path.join(shardDir, `${prefix}.json`), buf);
     writtenFiles.push({
-      file: "data/pincodes.json",
-      bytes: pincodesBuf.length,
-      sha256: sha256(pincodesBuf),
+      file: `data/pincodes/${prefix}.json`,
+      bytes: buf.length,
+      sha256: sha256(buf),
     });
-  } else {
-    if (fs.existsSync(singlePath)) fs.unlinkSync(singlePath);
-    fs.mkdirSync(shardDir, { recursive: true });
-    const shards = {};
-    for (const [pin, entry] of Object.entries(pincodes)) {
-      const d = pin[0];
-      if (!shards[d]) shards[d] = {};
-      shards[d][pin] = entry;
-    }
-    for (const d of Object.keys(shards).sort()) {
-      const buf = Buffer.from(JSON.stringify(shards[d]), "utf8");
-      const shardPath = path.join(shardDir, `${d}.json`);
-      fs.writeFileSync(shardPath, buf);
-      writtenFiles.push({
-        file: `data/pincodes/${d}.json`,
-        bytes: buf.length,
-        sha256: sha256(buf),
-      });
-    }
   }
 
   const placesPath = path.join(dataDir, "places.json");

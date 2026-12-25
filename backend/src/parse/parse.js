@@ -231,7 +231,7 @@ export function parseAddress(rawInput) {
 
   // 1. Extract PIN
   const { pin, remaining: afterPin } = extractPin(text);
-  const pinEntry = pin ? gaz.pincodes[pin] || null : null;
+  const pinEntry = pin ? gaz.pincode(pin) : null;
   if (pin && !pinEntry) {
     issues.push(`PIN ${pin} was not found in the India Post directory`);
   }
