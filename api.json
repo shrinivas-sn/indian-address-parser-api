@@ -45,7 +45,7 @@
     "targets": [
       {
         "repo": "public-apis/public-apis",
-        "pr": 9821,
+        "pr": 11031,
         "row": {
           "title": "Indian Address Parser",
           "url": "https://indian-address-parser-api.vercel.app/docs",
