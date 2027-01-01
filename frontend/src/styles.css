@@ -636,3 +636,6 @@ code {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Tap targets: at least 28px high on phones. */
+.copy-btn { min-height: 28px; }
